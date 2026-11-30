@@ -3792,22 +3792,6 @@
         "sideImage":  "https://drive.google.com/thumbnail?id=1VgGhlAKYNfdhckCWwJN-_ukVYBTi6i4F\u0026sz=w1000"
     },
     {
-        "sku":  "17X-ROW-494",
-        "category":  "17X",
-        "excelRow":  "494",
-        "description":  "X70527K 17X9 6X139.7 ET0 CB110.1 MS-LMB",
-        "price":  "RM 1,420.00",
-        "status":  "Last Set",
-        "remark":  "Flow Forming",
-        "extraInfo":  "",
-        "extraInfoColor":  "#FF0000",
-        "rowColor":  "",
-        "frontOriginal":  "https://drive.google.com/file/d/1YwYtnPtfStb4WPq3uGkN3-Kwy9QgLZyT/view?usp=sharing",
-        "sideOriginal":  "https://drive.google.com/file/d/16Bh8y6rR_U7pbBpdsk2VA1In_c-g4GnY/view?usp=sharing",
-        "frontImage":  "https://drive.google.com/thumbnail?id=1YwYtnPtfStb4WPq3uGkN3-Kwy9QgLZyT\u0026sz=w1000",
-        "sideImage":  "https://drive.google.com/thumbnail?id=16Bh8y6rR_U7pbBpdsk2VA1In_c-g4GnY\u0026sz=w1000"
-    },
-    {
         "sku":  "17X-ROW-495",
         "category":  "17X",
         "excelRow":  "495",
@@ -5125,7 +5109,7 @@
         "excelRow":  "328",
         "description":  "ZX908 18X8.5 5X113.1 ET42 CB73.1  HYPER BLACK (TC-X)",
         "price":  "RM 1,562.00",
-        "status":  "Available",
+        "status":  "Limited",
         "remark":  "Flow Forming",
         "extraInfo":  "",
         "extraInfoColor":  "#000000",
@@ -6512,22 +6496,6 @@
         "sideImage":  "https://drive.google.com/thumbnail?id=1f5cb8GTF441oEzqL_IeLAuvatsuEi7WK\u0026sz=w1000"
     },
     {
-        "sku":  "4X4-ROW-10",
-        "category":  "4X4",
-        "excelRow":  "10",
-        "description":  "X70527K 17X9 6X139.7 ET0 CB110.1 MS-LMB",
-        "price":  "RM 1,420.00",
-        "status":  "Last Set",
-        "remark":  "Flow Forming",
-        "extraInfo":  "",
-        "extraInfoColor":  "#FF0000",
-        "rowColor":  "",
-        "frontOriginal":  "https://drive.google.com/file/d/1YwYtnPtfStb4WPq3uGkN3-Kwy9QgLZyT/view?usp=sharing",
-        "sideOriginal":  "https://drive.google.com/file/d/16Bh8y6rR_U7pbBpdsk2VA1In_c-g4GnY/view?usp=sharing",
-        "frontImage":  "https://drive.google.com/thumbnail?id=1YwYtnPtfStb4WPq3uGkN3-Kwy9QgLZyT\u0026sz=w1000",
-        "sideImage":  "https://drive.google.com/thumbnail?id=16Bh8y6rR_U7pbBpdsk2VA1In_c-g4GnY\u0026sz=w1000"
-    },
-    {
         "sku":  "4X4-ROW-19",
         "category":  "4X4",
         "excelRow":  "19",
@@ -6805,7 +6773,7 @@
         "excelRow":  "902",
         "description":  "ZX908 18X8.5 5X113.1 ET42 CB73.1  HYPER BLACK (TC-X)",
         "price":  "RM  1,562.00",
-        "status":  "Available",
+        "status":  "Limited",
         "remark":  "Flow Forming",
         "extraInfo":  "",
         "extraInfoColor":  "#000000",
