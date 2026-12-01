@@ -5,7 +5,7 @@
         "excelRow":  "78",
         "description":  "RFF001-A 15X6.5 8X100/114.3 ET35  CB73.1  CANDY RED MILLING",
         "price":  "RM 920.00",
-        "status":  "Limited",
+        "status":  "Last Set",
         "remark":  "Flow Forming",
         "extraInfo":  "",
         "extraInfoColor":  "#FF0000",
@@ -800,22 +800,6 @@
         "sideImage":  "https://drive.google.com/thumbnail?id=1AopDZEMCurU1Wv0i-DYDrUhNUETztdjh\u0026sz=w1000"
     },
     {
-        "sku":  "15X7.0-ROW-276",
-        "category":  "15X7.0",
-        "excelRow":  "276",
-        "description":  "RFT6082 15X7 4X100 ET38  CB73.1  ULTRA BRONZE",
-        "price":  "RM    688.00",
-        "status":  "Last Set",
-        "remark":  "Flow Forming",
-        "extraInfo":  "",
-        "extraInfoColor":  "#FF0000",
-        "rowColor":  "",
-        "frontOriginal":  "https://drive.google.com/file/d/122jU5cMuroLTgSx9601cmPSi0D5sJngW/view?usp=sharing",
-        "sideOriginal":  "https://drive.google.com/file/d/1w1_L3UfMsX_hgTRpRHroFIPLbIhOYsqA/view?usp=sharing",
-        "frontImage":  "https://drive.google.com/thumbnail?id=122jU5cMuroLTgSx9601cmPSi0D5sJngW\u0026sz=w1000",
-        "sideImage":  "https://drive.google.com/thumbnail?id=1w1_L3UfMsX_hgTRpRHroFIPLbIhOYsqA\u0026sz=w1000"
-    },
-    {
         "sku":  "15X7.0-ROW-277",
         "category":  "15X7.0",
         "excelRow":  "277",
@@ -837,7 +821,7 @@
         "excelRow":  "283",
         "description":  "RFT6082 15X7 4X100 ET38 CB73.1 GR17 GREY CENTER POLISH LP",
         "price":  "RM    688.00",
-        "status":  "Available",
+        "status":  "Limited",
         "remark":  "Flow Forming",
         "extraInfo":  "",
         "extraInfoColor":  "#FF0000",
@@ -6574,22 +6558,6 @@
         "sideOriginal":  "https://drive.google.com/file/d/1GroxETaIo8d0D9nGzn3N0uDXquFqqNtK/view?usp=sharing",
         "frontImage":  "https://drive.google.com/thumbnail?id=1FSBYEMt53NEn4Ulgu8Uy-RMX37KuGbjQ\u0026sz=w1000",
         "sideImage":  "https://drive.google.com/thumbnail?id=1GroxETaIo8d0D9nGzn3N0uDXquFqqNtK\u0026sz=w1000"
-    },
-    {
-        "sku":  "NEW ARRIVAL-ROW-207",
-        "category":  "NEW ARRIVAL",
-        "excelRow":  "207",
-        "description":  "RFT6082 15X7 4X100 ET38  CB73.1  ULTRA BRONZE",
-        "price":  "RM     688.00",
-        "status":  "Last Set",
-        "remark":  "Flow Forming",
-        "extraInfo":  "",
-        "extraInfoColor":  "#FF0000",
-        "rowColor":  "",
-        "frontOriginal":  "https://drive.google.com/file/d/122jU5cMuroLTgSx9601cmPSi0D5sJngW/view?usp=sharing",
-        "sideOriginal":  "https://drive.google.com/file/d/1w1_L3UfMsX_hgTRpRHroFIPLbIhOYsqA/view?usp=sharing",
-        "frontImage":  "https://drive.google.com/thumbnail?id=122jU5cMuroLTgSx9601cmPSi0D5sJngW\u0026sz=w1000",
-        "sideImage":  "https://drive.google.com/thumbnail?id=1w1_L3UfMsX_hgTRpRHroFIPLbIhOYsqA\u0026sz=w1000"
     },
     {
         "sku":  "NEW ARRIVAL-ROW-208",
