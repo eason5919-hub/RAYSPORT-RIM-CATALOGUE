@@ -69,7 +69,7 @@
         "excelRow":  "120",
         "description":  "RFF-T4-A 15X6.5 4X100 ET40  CB73.1  BRONZE LP",
         "price":  "RM 740.00",
-        "status":  "Limited",
+        "status":  "Last Set",
         "remark":  "Flow Forming",
         "extraInfo":  "",
         "extraInfoColor":  "#FF0000",
@@ -1614,22 +1614,6 @@
         "sideOriginal":  "https://drive.google.com/file/d/1DSBUtBOuv-q0_qoF3SzVCSLvfmc74neO/view?usp=sharing",
         "frontImage":  "https://drive.google.com/thumbnail?id=1twuVaXQKodiItIh_UsLkU4y7hB8D6gEn\u0026sz=w1000",
         "sideImage":  "https://drive.google.com/thumbnail?id=1DSBUtBOuv-q0_qoF3SzVCSLvfmc74neO\u0026sz=w1000"
-    },
-    {
-        "sku":  "16X-ROW-240",
-        "category":  "16X",
-        "excelRow":  "240",
-        "description":  "RFT6082 16X7 4X100 ET38 CB73.1 GLOSS BLACK",
-        "price":  "RM    875.00",
-        "status":  "Limited",
-        "remark":  "Flow Forming",
-        "extraInfo":  "",
-        "extraInfoColor":  "#FF0000",
-        "rowColor":  "",
-        "frontOriginal":  "https://drive.google.com/file/d/1I0WDF7CI9aGGqTxaYOXGw5pIpj5ixXCM/view?usp=sharing",
-        "sideOriginal":  "https://drive.google.com/file/d/1dvJQQxoOvXTDBT0CKeKO0nRwRqlrNm9g/view?usp=sharing",
-        "frontImage":  "https://drive.google.com/thumbnail?id=1I0WDF7CI9aGGqTxaYOXGw5pIpj5ixXCM\u0026sz=w1000",
-        "sideImage":  "https://drive.google.com/thumbnail?id=1dvJQQxoOvXTDBT0CKeKO0nRwRqlrNm9g\u0026sz=w1000"
     },
     {
         "sku":  "16X-ROW-241",
