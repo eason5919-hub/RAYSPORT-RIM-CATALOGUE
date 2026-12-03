@@ -2869,7 +2869,7 @@
         "excelRow":  "358",
         "description":  "RFFCR-C 17X8 5X113.1 ET38  CB73.1  GLOSS BLACK",
         "price":  "RM 1,100.00",
-        "status":  "Limited",
+        "status":  "Last Set",
         "remark":  "Flow Forming",
         "extraInfo":  "",
         "extraInfoColor":  "#FF0000",
@@ -4462,22 +4462,6 @@
         "sideOriginal":  "https://drive.google.com/file/d/1wV_8NwvATr7hWF_RjGib4poeI3nF_lHJ/view?usp=sharing",
         "frontImage":  "https://drive.google.com/thumbnail?id=1aGKS2IijpER-jTvJnJBQ-UVVg_RSDZVD\u0026sz=w1000",
         "sideImage":  "https://drive.google.com/thumbnail?id=1wV_8NwvATr7hWF_RjGib4poeI3nF_lHJ\u0026sz=w1000"
-    },
-    {
-        "sku":  "18X-ROW-246",
-        "category":  "18X",
-        "excelRow":  "246",
-        "description":  "RFF-CR 18X8.5 5X113.1 ET38  CB73.1  HYPER BLACK",
-        "price":  "RM 1,562.00",
-        "status":  "Limited",
-        "remark":  "Flow Forming",
-        "extraInfo":  "",
-        "extraInfoColor":  "#FF0000",
-        "rowColor":  "",
-        "frontOriginal":  "https://drive.google.com/file/d/1VNCVyOrFJWhZUXcLEeXSy_3HZVjSKcTH/view?usp=sharing",
-        "sideOriginal":  "https://drive.google.com/file/d/1RCQOkoc3Qd3FOAiEhMOEjkf380IX7b1i/view?usp=sharing",
-        "frontImage":  "https://drive.google.com/thumbnail?id=1VNCVyOrFJWhZUXcLEeXSy_3HZVjSKcTH\u0026sz=w1000",
-        "sideImage":  "https://drive.google.com/thumbnail?id=1RCQOkoc3Qd3FOAiEhMOEjkf380IX7b1i\u0026sz=w1000"
     },
     {
         "sku":  "18X-ROW-250",
