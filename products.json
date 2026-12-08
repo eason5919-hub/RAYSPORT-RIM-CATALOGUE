@@ -1136,22 +1136,6 @@
         "sideImage":  ""
     },
     {
-        "sku":  "15X7.0-ROW-294",
-        "category":  "15X7.0",
-        "excelRow":  "294",
-        "description":  "RFT7070 15X7 8X100/114.3 ET38 CB73.1 GREY CENTRE POLISH LIP FULL POLISH",
-        "price":  "RM    668.00",
-        "status":  "Last Set",
-        "remark":  "Flow Forming",
-        "extraInfo":  "NEW",
-        "extraInfoColor":  "#FF0000",
-        "rowColor":  "",
-        "frontOriginal":  "",
-        "sideOriginal":  "",
-        "frontImage":  "",
-        "sideImage":  ""
-    },
-    {
         "sku":  "15X7.0-ROW-295",
         "category":  "15X7.0",
         "excelRow":  "295",
@@ -6821,7 +6805,7 @@
         "excelRow":  "223",
         "description":  "RFT7070 15X7 8X100/114.3 ET38 CB73.1 GREY CENTRE POLISH LIP FULL POLISH",
         "price":  "RM     668.00",
-        "status":  "Last Set",
+        "status":  "Sold Out",
         "remark":  "Flow Forming",
         "extraInfo":  "NEW",
         "extraInfoColor":  "#FF0000",
