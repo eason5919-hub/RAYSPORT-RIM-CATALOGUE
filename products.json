@@ -1872,22 +1872,6 @@
         "sideImage":  "https://drive.google.com/thumbnail?id=1wzOw6B_6RL59NP686KwOgh_VhDarKqvU\u0026sz=w1000"
     },
     {
-        "sku":  "16X-ROW-247",
-        "category":  "16X",
-        "excelRow":  "247",
-        "description":  "RFT6082 16X7 5X114.3 ET35 CB73.1 DARK BRONZE",
-        "price":  "RM    875.00",
-        "status":  "Last Set",
-        "remark":  "Flow Forming",
-        "extraInfo":  "",
-        "extraInfoColor":  "#000000",
-        "rowColor":  "",
-        "frontOriginal":  "https://drive.google.com/file/d/1kuWcXjv4-QGMzsSg13toPxr1a3G_4ll3/view?usp=sharing",
-        "sideOriginal":  "https://drive.google.com/file/d/1KaKD0qDf9acTyQec6GuR3dphU75B-R_r/view?usp=sharing",
-        "frontImage":  "https://drive.google.com/thumbnail?id=1kuWcXjv4-QGMzsSg13toPxr1a3G_4ll3\u0026sz=w1000",
-        "sideImage":  "https://drive.google.com/thumbnail?id=1KaKD0qDf9acTyQec6GuR3dphU75B-R_r\u0026sz=w1000"
-    },
-    {
         "sku":  "16X-ROW-248",
         "category":  "16X",
         "excelRow":  "248",
@@ -4437,7 +4421,7 @@
         "excelRow":  "211",
         "description":  "RFF101 18X8.5 5X113.1 ET42  CB73.1  BLACK CHROME",
         "price":  "RM 1,960.00",
-        "status":  "Limited",
+        "status":  "Last Set",
         "remark":  "Flow Forming",
         "extraInfo":  "",
         "extraInfoColor":  "#FF0000",
