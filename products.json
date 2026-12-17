@@ -229,7 +229,7 @@
         "excelRow":  "160",
         "description":  "SM5599-A 15X6.5 4X100 ET38  CB73.1  HYPER BLACK",
         "price":  "RM 688.00",
-        "status":  "Limited",
+        "status":  "Last Set",
         "remark":  "",
         "extraInfo":  "",
         "extraInfoColor":  "#FF0000",
@@ -373,7 +373,7 @@
         "excelRow":  "177",
         "description":  "MDM012 15X7 4X100 ET35  CB73.1  LIGHT GOLD (C)",
         "price":  "RM    688.00",
-        "status":  "Limited",
+        "status":  "Last Set",
         "remark":  "Flow Forming",
         "extraInfo":  "",
         "extraInfoColor":  "#FF0000",
@@ -1077,7 +1077,7 @@
         "excelRow":  "301",
         "description":  "RFT8890 15X7 8X100/114.3 ET38  CB73.1  CANDY RED MACHINE LIP MILLING",
         "price":  "RM    688.00",
-        "status":  "Limited",
+        "status":  "Last Set",
         "remark":  "Flow Forming",
         "extraInfo":  "",
         "extraInfoColor":  "#FF0000",
@@ -3242,10 +3242,10 @@
         "extraInfo":  "NEW",
         "extraInfoColor":  "#FF0000",
         "rowColor":  "",
-        "frontOriginal":  "https://drive.google.com/file/d/1y3skAnvY0OBzrly-Ajg3JZ6z2JRtcBSs/view?usp=sharing",
-        "sideOriginal":  "https://drive.google.com/file/d/1y3skAnvY0OBzrly-Ajg3JZ6z2JRtcBSs/view?usp=sharing",
-        "frontImage":  "https://drive.google.com/thumbnail?id=1y3skAnvY0OBzrly-Ajg3JZ6z2JRtcBSs\u0026sz=w1000",
-        "sideImage":  "https://drive.google.com/thumbnail?id=1y3skAnvY0OBzrly-Ajg3JZ6z2JRtcBSs\u0026sz=w1000"
+        "frontOriginal":  "https://drive.google.com/file/d/1696cZ0naP1RQlG9VzwYlJoaCZlebRoGB/view?usp=sharing",
+        "sideOriginal":  "https://drive.google.com/file/d/1sNd_5XEqDF1rdPJV_FaEmKoWSWvU0jPi/view?usp=sharing",
+        "frontImage":  "https://drive.google.com/thumbnail?id=1696cZ0naP1RQlG9VzwYlJoaCZlebRoGB\u0026sz=w1000",
+        "sideImage":  "https://drive.google.com/thumbnail?id=1sNd_5XEqDF1rdPJV_FaEmKoWSWvU0jPi\u0026sz=w1000"
     },
     {
         "sku":  "17X-ROW-388",
@@ -6938,10 +6938,10 @@
         "extraInfo":  "NEW",
         "extraInfoColor":  "#FF0000",
         "rowColor":  "",
-        "frontOriginal":  "https://drive.google.com/file/d/1y3skAnvY0OBzrly-Ajg3JZ6z2JRtcBSs/view?usp=sharing",
-        "sideOriginal":  "https://drive.google.com/file/d/1y3skAnvY0OBzrly-Ajg3JZ6z2JRtcBSs/view?usp=sharing",
-        "frontImage":  "https://drive.google.com/thumbnail?id=1y3skAnvY0OBzrly-Ajg3JZ6z2JRtcBSs\u0026sz=w1000",
-        "sideImage":  "https://drive.google.com/thumbnail?id=1y3skAnvY0OBzrly-Ajg3JZ6z2JRtcBSs\u0026sz=w1000"
+        "frontOriginal":  "https://drive.google.com/file/d/1696cZ0naP1RQlG9VzwYlJoaCZlebRoGB/view?usp=sharing",
+        "sideOriginal":  "https://drive.google.com/file/d/1sNd_5XEqDF1rdPJV_FaEmKoWSWvU0jPi/view?usp=sharing",
+        "frontImage":  "https://drive.google.com/thumbnail?id=1696cZ0naP1RQlG9VzwYlJoaCZlebRoGB\u0026sz=w1000",
+        "sideImage":  "https://drive.google.com/thumbnail?id=1sNd_5XEqDF1rdPJV_FaEmKoWSWvU0jPi\u0026sz=w1000"
     },
     {
         "sku":  "NEW ARRIVAL-ROW-676",
