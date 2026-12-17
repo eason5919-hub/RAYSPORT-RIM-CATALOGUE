@@ -599,6 +599,11 @@ function scrollFitmentProductIntoView(sku, focusBranchInput = false){
 
 function renderFitmentOrderControls(product){
   const sku = escapeHtml(product.sku);
+  const part = rimBySku.get(product.sku);
+  if(part){
+    return isSoldOut(part.product) ? "<button disabled>Sold Out</button>"
+      : `<button type="button" data-fitment-start-order="${sku}" data-rim-add${availableRimChoices(part).length ? "" : " disabled"}>Add to Cart</button>`;
+  }
   const cartQty = getCartQty(product.sku);
   const limitAttrs = getOrderLimitInputAttributes(product);
 
@@ -892,6 +897,12 @@ document.getElementById("fitmentModal").addEventListener("click", event => {
   const startOrderButton = event.target.closest("[data-fitment-start-order]");
   if(startOrderButton){
     const sku = startOrderButton.dataset.fitmentStartOrder;
+    const product = getProductBySku(sku);
+    if(!product || isSoldOut(product)) return;
+    if(rimBySku.has(sku)){
+      showRimChoices(sku);
+      return;
+    }
     if(getActiveBranchNames().length > 0){
       fitmentOrderSku = sku;
       renderFitmentRecommendations();

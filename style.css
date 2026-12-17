@@ -1632,3 +1632,122 @@ body.fitmentModalOpen{
   }
 }
 
+/* Front/rear set selection. */
+.rimDialog{
+  width:min(420px, calc(100% - 28px));
+  padding:18px;
+  border:0;
+  border-radius:14px;
+  color:#111;
+  font:14px Arial,sans-serif;
+}
+
+.rimDialog::backdrop{
+  background:#0008;
+}
+
+.rimDialog h3{
+  font-size:17px;
+  margin:0 0 14px;
+}
+
+.rimChoice{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  margin:7px 0;
+  padding:10px;
+  border:1px solid #ddd;
+  border-radius:10px;
+  cursor:pointer;
+}
+
+.rimChoice:has(:checked),
+.rimChoice:not(:has(input)):not(.rimDisabled){
+  border-color:#111;
+  background:#f7f7f7;
+}
+
+.rimChoice input{
+  margin:0;
+  accent-color:#111;
+}
+
+.rimChoice strong{
+  margin-left:auto;
+  text-align:right;
+  font-size:13px;
+}
+
+.rimDisabled{
+  color:#666;
+  cursor:not-allowed;
+}
+
+.rimDisabled strong{
+  max-width:45%;
+  color:#b00020;
+}
+
+.rimDialog small{
+  display:block;
+  margin-top:3px;
+  font-size:12px;
+  line-height:1.35;
+  color:#555;
+}
+
+.rimDialog select{
+  width:100%;
+  margin-top:4px;
+  padding:8px;
+  border:1px solid #ccc;
+  border-radius:8px;
+  font-size:16px;
+}
+
+.rimDialog .rimCancel{
+  background:#eee;
+  color:#111;
+}
+
+.rimDetails{
+  margin:12px 0;
+}
+
+/* Reuse the product steppers, with one row per ordered configuration. */
+.orderArea > [data-rim-key]{
+  width:100%;
+}
+
+.orderArea > [data-rim-key]:last-of-type{
+  margin-bottom:6px;
+}
+
+.card:has([data-rim-key]){
+  height:auto;
+}
+
+.orderArea:has(> [data-rim-key]){
+  display:block;
+  height:auto;
+}
+
+.rimSetChoice{
+  display:block;
+  min-height:23px;
+  margin:0 auto;
+  padding:4px 8px;
+  font-size:12px;
+  font-weight:bold;
+  text-align:center;
+  color:#333;
+  background:transparent;
+}
+
+[data-rim-key] .qtyInput{
+  flex-shrink:1;
+  min-width:0;
+}
+
+

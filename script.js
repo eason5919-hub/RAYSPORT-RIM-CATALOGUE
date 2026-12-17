@@ -7,6 +7,7 @@ let customerName = "";
 let branchNames = [];
 let branchSettingOpen = false;
 let activeBranchSku = "";
+let activeBranchRow = 0;
 let quickBranchSku = "";
 
 let imageCacheVersion = "1094";
@@ -100,30 +101,48 @@ async function loadProducts(){
 
   latestProductsJsonText = await res.text();
   products = JSON.parse(latestProductsJsonText);
+  indexRimSets(products);
 
   showCategory("ALL");
   populateFitmentProductOptions();
 }
 
-async function autoRefreshProducts(){
+async function autoRefreshProducts(checkingOrder = false){
   try{
+    const previous = latestProductsJsonText;
     const res = await fetch("products.json?refresh=" + Date.now(), {
       cache: "no-store"
     });
 
+    if(!res.ok) return false;
     const newText = await res.text();
 
     if(newText === latestProductsJsonText){
-      return;
+      return true;
     }
 
+    const next = JSON.parse(newText);
+    if(!Array.isArray(next) || !next.length || previous !== latestProductsJsonText) return false;
+    // A partial export must not drop unrelated cart lines during checkout.
+    if(checkingOrder && Object.keys(cart).some(key =>
+      !isRimCartEntry(key) && !next.some(product => product.sku === key)
+    )) return false;
+    for(const sku of Object.keys(cart)){
+      if(rimBySku.has(sku)){
+        const item = typeof cart[sku] === "number" ? {qty:cart[sku], branches:{}} : cart[sku];
+        item.reviewRim = getProductBySku(sku).description;
+        cart[sku] = item;
+      }
+    }
+    indexRimSets(next);
+    products = next;
     latestProductsJsonText = newText;
-    products = JSON.parse(newText);
 
     categoryCardCache = {};
     cardBySku = {};
 
     Object.keys(cart).forEach(sku => {
+      if(isRimCartEntry(sku)) return;
       const stillExists = products.some(p => p.sku === sku);
 
       if(!stillExists){
@@ -135,9 +154,11 @@ async function autoRefreshProducts(){
     showCachedCategory();
 
     console.log("products.json updated automatically");
+    return true;
 
   }catch(err){
     console.log("Auto refresh failed:", err);
+    return false;
   }
 }
 
@@ -307,7 +328,7 @@ function getOrderQtyLabel(product){
 }
 
 function getProductBySku(sku){
-  return products.find(product => product.sku === sku) || null;
+  return rimGroups.get(sku) || products.find(product => product.sku === sku) || null;
 }
 
 function getTyreStockQuantity(product){
@@ -316,6 +337,7 @@ function getTyreStockQuantity(product){
 }
 
 function getOrderMaxQty(product){
+  if(product?.members) return rimMax(product);
   if(isTyreProduct(product)){
     return getTyreStockQuantity(product);
   }
@@ -334,6 +356,7 @@ function getOrderMaxQty(product){
 }
 
 function getOrderLimitNotice(product, maxQty){
+  if(product?.members) return `Maximum ${maxQty} ${getSetWord(maxQty).toLowerCase()} for this configuration.`;
   if(isTyreProduct(product)){
     return "Stock quantiy is not enough.";
   }
@@ -392,6 +415,9 @@ function clampOrderQtyForSku(sku, qty, notify = true){
 
 function getOrderLimitInputAttributes(product){
   const maxQty = getOrderMaxQty(product);
+  if(product?.type === "mixed"){
+    return ' step="0.5"' + (Number.isFinite(maxQty) ? ` max="${maxQty / 2}"` : "");
+  }
   return Number.isFinite(maxQty) ? ` max="${maxQty}"` : "";
 }
 
@@ -479,6 +505,11 @@ function normalizeCartItem(sku){
 }
 
 function getCartItem(sku){
+  // Do not clamp or convert legacy selections or stale configurations on read.
+  if(cart[sku] && isRimCartEntry(sku)){
+    const item = cart[sku];
+    return typeof item === "number" ? {qty:item, branches:{}} : item;
+  }
   const item = normalizeCartItem(sku);
   if(!item) return null;
 
@@ -506,6 +537,7 @@ function getCartBranches(sku){
 }
 
 function setCartQty(sku, qty){
+  if(rimBySku.has(sku) || (sku.startsWith("rim:") && (!cart[sku] || rimReviewReason(sku)))) return;
   const limitedQty = clampOrderQtyForSku(sku, qty);
   qty = limitedQty.qty;
 
@@ -551,7 +583,9 @@ function enforceBranchQtyInput(input){
   const sku = getSkuFromBranchInput(input);
   const product = getProductBySku(sku);
   const maxQty = getOrderMaxQty(product);
-  const qty = parseInt(input.value, 10) || 0;
+  const qty = cartInputSets(sku, input.value) || 0;
+  // Allow the decimal separator while typing a half set. Validate on save.
+  if(product?.type === "mixed" && !qty) return;
 
   if(qty <= 0){
     input.value = "";
@@ -559,7 +593,7 @@ function enforceBranchQtyInput(input){
   }
 
   if(!Number.isFinite(maxQty)){
-    input.value = qty;
+    input.value = cartRowQty(sku, qty);
     return;
   }
 
@@ -567,7 +601,7 @@ function enforceBranchQtyInput(input){
   const otherTotal = root
     ? [...root.querySelectorAll("input[data-branch-name], input[data-fitment-branch-name]")]
         .filter(item => item !== input)
-        .reduce((sum, item) => sum + (parseInt(item.value, 10) || 0), 0)
+        .reduce((sum, item) => sum + (cartInputSets(sku, item.value) || 0), 0)
     : 0;
   const allowedQty = Math.max(0, maxQty - otherTotal);
   const nextQty = Math.min(qty, allowedQty);
@@ -576,7 +610,7 @@ function enforceBranchQtyInput(input){
     showOrderLimitNotification(getOrderLimitNotice(product, maxQty));
   }
 
-  input.value = nextQty > 0 ? nextQty : "";
+  input.value = nextQty > 0 ? cartRowQty(sku, nextQty) : "";
 }
 
 function sanitizeBranchQuantitiesForSku(sku, branches, notify = true){
@@ -622,7 +656,7 @@ function getBranchTotal(sku){
 function getBranchPreviewHtml(sku){
   const parts = Object.entries(getCartBranches(sku))
     .filter(([, qty]) => Number(qty) > 0)
-    .map(([name, qty]) => `${escapeHtml(name)}: ${qty}`);
+    .map(([name, qty]) => `${escapeHtml(name)}: ${cartRowQty(sku, qty)}`);
 
   if(parts.length === 0){
     return "";
@@ -896,7 +930,7 @@ function updateFocusedQtyWithStepper(target, sku, delta, source = "product"){
   const sameControl = target && active.closest(".qtyControls") === target.closest(".qtyControls");
   if(!sameControl) return false;
 
-  const currentQty = parseInt(active.value, 10) || 0;
+  const currentQty = cartInputSets(sku, active.value) || (rimGroups.has(sku) ? getCartQty(sku) : 0);
   if(delta < 0 && currentQty <= 1){
     if(typeof active.blur === "function"){
       active.blur();
@@ -909,7 +943,7 @@ function updateFocusedQtyWithStepper(target, sku, delta, source = "product"){
   }
 
   const nextQty = Math.max(1, currentQty + delta);
-  setQtyOnly(sku, nextQty, false, source, active);
+  setQtyOnly(sku, cartRowQty(sku, nextQty), false, source, active);
 
   requestAnimationFrame(() => {
     if(active.isConnected){
@@ -932,7 +966,7 @@ function tapChangeQty(event, sku, delta, source = "product"){
     return;
   }
 
-  changeQty(sku, delta, source);
+  changeQty(sku, delta, source, Number(target?.closest("[data-row-index]")?.dataset.rowIndex) || 0);
 }
 
 function tapBranchQty(event, button, delta){
@@ -958,7 +992,7 @@ function tapBranchQty(event, button, delta){
 function tapOpenBranchEditor(event, sku, source){
   if(getActiveBranchNames().length === 0) return;
   if(!acceptImmediatePress(event)) return;
-  openBranchQuantityEditor(sku, source);
+  openBranchQuantityEditor(sku, source, Number(event.currentTarget.closest("[data-row-index]")?.dataset.rowIndex) || 0);
 }
 
 function stepBranchQty(button, delta){
@@ -968,8 +1002,9 @@ function stepBranchQty(button, delta){
   const input = control.querySelector("input[data-branch-name]");
   if(!input) return;
 
-  const currentQty = parseInt(input.value, 10) || 0;
-  const nextQty = Math.max(0, currentQty + delta);
+  const sku = getSkuFromBranchInput(input);
+  const currentQty = cartInputSets(sku, input.value) || 0;
+  const nextQty = cartRowQty(sku, Math.max(0, currentQty + delta));
   input.value = nextQty > 0 ? nextQty : "";
   enforceBranchQtyInput(input);
 }
@@ -1060,16 +1095,21 @@ function isPhoneLayout(){
   return window.matchMedia("(max-width: 600px)").matches;
 }
 
-function openBranchQuantityEditor(sku, source = "product"){
+function openBranchQuantityEditor(sku, source = "product", rowIndex = 0){
   if(getActiveBranchNames().length === 0 || getCartQty(sku) <= 0){
     return false;
   }
 
+  if(source === "product" && rimGroups.has(sku)){
+    document.getElementById("cartPanel").classList.remove("hidden");
+    source = "cart";
+  }
   const openInCart = source === "cart" || (source === "product" && isPhoneLayout() && isCartPanelOpen());
 
   if(openInCart){
     const previousQuickSku = quickBranchSku;
     activeBranchSku = sku;
+    activeBranchRow = rowIndex;
     quickBranchSku = "";
     branchSettingOpen = false;
 
@@ -1103,6 +1143,10 @@ function openBranchQuantityEditor(sku, source = "product"){
 }
 
 function addToCartFromProduct(sku){
+  if(rimBySku.has(sku)){
+    showRimChoices(sku);
+    return;
+  }
   if(getActiveBranchNames().length > 0 && getCartQty(sku) === 0){
     const previousQuickSku = quickBranchSku;
     const hadCartDropdown = Boolean(activeBranchSku);
@@ -1206,49 +1250,59 @@ function cancelQuickBranchDropdown(sku){
   scrollProductCardIntoView(sku);
 }
 function renderOrderControls(product){
-  const soldOut = isSoldOut(product);
-  const cartQty = getCartQty(product.sku);
-  const limitAttrs = getOrderLimitInputAttributes(product);
-
-  if(soldOut){
+  if(isSoldOut(product)){
     return `<button disabled>Sold Out</button>`;
   }
 
-  if(quickBranchSku === product.sku && getActiveBranchNames().length > 0){
-    return renderQuickBranchDropdown(product);
+  const part = rimBySku.get(product.sku);
+  let rimControls = "";
+  if(part){
+    const groups = orderedRimGroups(part);
+    if(groups.length) rimControls = renderRimCardControls(part, groups);
+  }else{
+    if(quickBranchSku === product.sku && getActiveBranchNames().length > 0){
+      return renderQuickBranchDropdown(product);
+    }
+
+    if(getCartQty(product.sku) > 0) return renderProductStepper(product);
   }
 
-  if(cartQty > 0){
-    return `
-      <div class="qtyControls">
-        <button type="button" ontouchstart="rememberControlTouch(event)" ontouchend="tapChangeQty(event, '${product.sku}', -1, 'product')" onclick="tapChangeQty(event, '${product.sku}', -1, 'product')">-</button>
-
-        <input
-          class="qtyInput"
-          type="number"
-          min="1"
-          ${limitAttrs}
-          inputmode="numeric"
-          value="${cartQty}"
-          ontouchstart="rememberControlTouch(event)"
-          ontouchend="tapOpenBranchEditor(event, '${product.sku}', 'product')"
-          onclick="tapOpenBranchEditor(event, '${product.sku}', 'product')"
-          onfocus="if(getActiveBranchNames().length > 0){ openBranchQuantityEditor('${product.sku}', 'product'); }"
-          onchange="finishQtyTyping('${product.sku}', this, 'product')"
-          onblur="finishQtyTyping('${product.sku}', this, 'product')"
-          onkeydown="if(event.key === 'Enter'){ this.blur(); }"
-          oninput="setQtyOnly('${product.sku}', this, true, 'product')"
-        >
-
-        <button type="button" ontouchstart="rememberControlTouch(event)" ontouchend="tapChangeQty(event, '${product.sku}', 1, 'product')" onclick="tapChangeQty(event, '${product.sku}', 1, 'product')">+</button>
-      </div>
-    `;
-  }
-
-  return `
-    <button ontouchstart="rememberControlTouch(event)" ontouchend="tapAddToCartFromProduct(event, '${product.sku}')" onclick="tapAddToCartFromProduct(event, '${product.sku}')">
+  return rimControls + `
+    <button${part && !availableRimChoices(part).length ? " disabled" : ""} ontouchstart="rememberControlTouch(event)" ontouchend="tapAddToCartFromProduct(event, '${product.sku}')" onclick="tapAddToCartFromProduct(event, '${product.sku}')">
       Add to Cart
     </button>
+  `;
+}
+
+function renderProductStepper(product, rowIndex = 0){
+  const mixed = product.type === "mixed";
+  const qty = getCartQty(product.sku);
+  const cartQty = cartRowQty(product.sku, qty);
+  const limitAttrs = getOrderLimitInputAttributes(product);
+  const atLimit = product.members && qty >= rimMax(product);
+  return `
+    <div class="qtyControls">
+      <button type="button" ontouchstart="rememberControlTouch(event)" ontouchend="tapChangeQty(event, '${product.sku}', -1, 'product')" onclick="tapChangeQty(event, '${product.sku}', -1, 'product')">-</button>
+
+      <input
+        class="qtyInput"
+        type="number"
+        min="${mixed ? 0.5 : 1}"
+        ${limitAttrs}
+        inputmode="${mixed ? "decimal" : "numeric"}"
+        value="${cartQty}"
+        ontouchstart="rememberControlTouch(event)"
+        ontouchend="tapOpenBranchEditor(event, '${product.sku}', 'product')"
+        onclick="tapOpenBranchEditor(event, '${product.sku}', 'product')"
+        onfocus="if(getActiveBranchNames().length > 0){ openBranchQuantityEditor('${product.sku}', 'product', ${rowIndex}); }"
+        onchange="finishQtyTyping('${product.sku}', this, 'product')"
+        onblur="finishQtyTyping('${product.sku}', this, 'product')"
+        onkeydown="if(event.key === 'Enter'){ this.blur(); }"
+        oninput="setQtyOnly('${product.sku}', this, true, 'product')"
+      >
+
+      <button type="button" ${atLimit ? "disabled" : ""} ontouchstart="rememberControlTouch(event)" ontouchend="tapChangeQty(event, '${product.sku}', 1, 'product')" onclick="tapChangeQty(event, '${product.sku}', 1, 'product')">+</button>
+    </div>
   `;
 }
 
@@ -1333,9 +1387,9 @@ function queueTypedQtyCardScroll(sku){
   }, 120);
 }
 
-function changeQty(sku, delta, source = "product"){
+function changeQty(sku, delta, source = "product", rowIndex = 0){
   if(delta !== 0 && getActiveBranchNames().length > 0 && getCartQty(sku) > 0){
-    openBranchQuantityEditor(sku, source);
+    openBranchQuantityEditor(sku, source, rowIndex);
     return;
   }
 
@@ -1368,7 +1422,7 @@ function setQtyOnly(sku, value, shouldScrollAfterTyping = false, source = "produ
     return;
   }
 
-  let qty = parseInt(value, 10);
+  let qty = cartInputSets(sku, value);
 
   if(isNaN(qty) || qty <= 0){
     updateCartCountOnly();
@@ -1376,11 +1430,12 @@ function setQtyOnly(sku, value, shouldScrollAfterTyping = false, source = "produ
   }
 
   setCartQty(sku, qty);
-  const cartQty = getCartQty(sku);
+  const cartQty = cartRowQty(sku, getCartQty(sku));
   if(input && cartQty > 0 && String(input.value) !== String(cartQty)){
     input.value = cartQty;
   }
   updateCartCountOnly();
+  if(rimGroups.has(sku)) syncRimCartInputs(input);
 }
 
 function setQtyAndUpdate(sku, value, shouldScrollAfterTyping = false, source = "product"){
@@ -1400,9 +1455,13 @@ function setQtyAndUpdate(sku, value, shouldScrollAfterTyping = false, source = "
     return;
   }
 
-  let qty = parseInt(value, 10);
+  let qty = cartInputSets(sku, value);
+  if(rimGroups.has(sku) && (!Number.isSafeInteger(qty) || qty === getCartQty(sku))){
+    if(input) input.value = cartRowQty(sku, getCartQty(sku));
+    return;
+  }
   setCartQty(sku, qty);
-  const cartQty = getCartQty(sku);
+  const cartQty = cartRowQty(sku, getCartQty(sku));
   if(input && cartQty > 0 && String(input.value) !== String(cartQty)){
     input.value = cartQty;
   }
@@ -1524,6 +1583,7 @@ function saveBranchSetting(){
 
   Object.keys(cart).forEach(sku => {
     const item = getCartItem(sku);
+    if(rimReviewReason(sku)) return;
     if(!item) return;
 
     const usedBranchSplit = Object.values(item.branches).some(qty => Number(qty) > 0);
@@ -1560,19 +1620,20 @@ function saveBranchSetting(){
   updateAllProductOrderAreas();
 }
 
-function toggleBranchSplit(sku){
+function toggleBranchSplit(sku, rowIndex = 0){
   if(getActiveBranchNames().length === 0){
     alert("Please set branch names first.");
     return;
   }
 
-  if(activeBranchSku === sku){
+  if(activeBranchSku === sku && activeBranchRow === rowIndex){
     return;
   }
 
   const previousQuickSku = quickBranchSku;
   quickBranchSku = "";
   activeBranchSku = sku;
+  activeBranchRow = rowIndex;
 
   if(previousQuickSku){
     updateProductOrderArea(previousQuickSku);
@@ -1585,7 +1646,7 @@ function toggleBranchSplit(sku){
 function scrollCartProductIntoView(sku){
   setTimeout(() => {
     const panel = document.getElementById("cartPanel");
-    const row = panel ? panel.querySelector(`.cartRow[data-sku="${sku}"]`) : null;
+    const row = panel?.querySelectorAll(`.cartRow[data-sku="${sku}"]`)[activeBranchSku === sku ? activeBranchRow : 0];
     if(!panel || !row) return;
 
     const header = panel.querySelector(".cartHeader");
@@ -1617,8 +1678,8 @@ function renderBranchSplitPanel(sku){
           type="number"
           min="0"
           ${limitAttrs}
-          inputmode="numeric"
-          value="${branches[name] || ""}"
+          inputmode="${product.type === "mixed" ? "decimal" : "numeric"}"
+          value="${cartRowQty(sku, branches[name]) || ""}"
           data-branch-name="${escapeHtml(name)}"
           placeholder="0"
           oninput="enforceBranchQtyInput(this)"
@@ -1633,7 +1694,7 @@ function renderBranchSplitPanel(sku){
     <div class="branchSplitPanel">
       <h4>Branch Split</h4>
       ${rows.join("")}
-      <div class="branchSplitTotal">Cart Qty: ${getCartQty(sku)} ${getProductQtyWord(product, getCartQty(sku))}</div>
+      <div class="branchSplitTotal">Cart Qty: ${cartRowQty(sku, getCartQty(sku))} ${getProductQtyWord(product, cartRowQty(sku, getCartQty(sku)))}</div>
       <div class="branchEditorActions">
         <button type="button" onclick="saveBranchSplit('${sku}')">Save Branch Split</button>
         <button type="button" onclick="cancelBranchSplit('${sku}')">Cancel</button>
@@ -1643,17 +1704,24 @@ function renderBranchSplitPanel(sku){
 }
 
 function saveBranchSplit(sku){
-  const row = document.querySelector(`.cartRow[data-sku="${sku}"]`);
+  if(rimReviewReason(sku)) return;
+  const row = document.querySelector(`.cartRow[data-sku="${sku}"] .branchSplitPanel`)?.closest(".cartRow");
   if(!row) return;
 
   const inputs = row.querySelectorAll(".branchSplitPanel input[data-branch-name]");
+  if(rimGroups.get(sku)?.type === "mixed" && [...inputs].some(input =>
+    input.validity.badInput || !Number.isSafeInteger(cartInputSets(sku, input.value))
+  )){
+    showOrderLimitNotification("Enter branch quantities in steps of 0.5 set.");
+    return;
+  }
   const branches = {};
   let total = 0;
 
   inputs.forEach(input => {
     enforceBranchQtyInput(input);
     const name = input.dataset.branchName;
-    const qty = parseInt(input.value, 10) || 0;
+    const qty = cartInputSets(sku, input.value) || 0;
 
     if(qty > 0){
       branches[name] = qty;
@@ -1699,17 +1767,28 @@ function renderCart(){
 
   Object.keys(cart).forEach(sku => {
     const item = getCartItem(sku);
-    const p = products.find(x => x.sku === sku);
+    const product = getProductBySku(sku);
+    const review = rimReviewReason(sku);
 
-    if(!item || item.qty <= 0 || !p) return;
+    if(!item || (!review && (item.qty <= 0 || !product))) return;
 
+    // Both component rows target the same internal cart key. A full set
+    // has its own key even when its product appears in the linked pair.
+    const rows = (review && item.rim?.products) || product?.members?.map(member => member.product) ||
+      [product || {description:item.reviewRim || rimCodes.get(sku)?.description || sku}];
+    rows.forEach((p, index) => appendCartRow(sku, item.qty / rows.length, product, p, index, review));
+  });
+  syncRimCartInputs();
+
+  function appendCartRow(sku, qty, product, p, index, review){
     const row = document.createElement("div");
     row.className = "cartRow";
     row.dataset.sku = sku;
+    row.dataset.rowIndex = index;
 
-    const imgUrl = getDriveImageUrl(p, "front");
-    const branchPreview = getBranchPreviewHtml(sku);
-    const limitAttrs = getOrderLimitInputAttributes(p);
+    const mixed = product?.type === "mixed";
+    const branchPreview = review ? "" : getBranchPreviewHtml(sku);
+    const limitAttrs = review ? "disabled" : getOrderLimitInputAttributes(product);
 
     row.innerHTML = `
       <div class="cartProductLine">
@@ -1728,14 +1807,14 @@ function renderCart(){
             <input
               class="qtyInput"
               type="number"
-              min="1"
+              min="${mixed ? 0.5 : 1}"
               ${limitAttrs}
-              inputmode="numeric"
-              value="${item.qty}"
+              inputmode="${mixed ? "decimal" : "numeric"}"
+              value="${qty}"
               ontouchstart="rememberControlTouch(event)"
               ontouchend="tapOpenBranchEditor(event, '${sku}', 'cart')"
               onclick="tapOpenBranchEditor(event, '${sku}', 'cart')"
-              onfocus="if(getActiveBranchNames().length > 0){ openBranchQuantityEditor('${sku}', 'cart'); }"
+              onfocus="if(getActiveBranchNames().length > 0){ openBranchQuantityEditor('${sku}', 'cart', ${index}); }"
               onchange="finishQtyTyping('${sku}', this, 'cart')"
               onblur="finishQtyTyping('${sku}', this, 'cart')"
               onkeydown="if(event.key === 'Enter'){ this.blur(); }"
@@ -1746,18 +1825,23 @@ function renderCart(){
           </div>
 
           <div class="cartActionRow">
-            <button class="branchButton" type="button" onclick="toggleBranchSplit('${sku}')">Branch</button>
+            <button class="branchButton" type="button" onclick="toggleBranchSplit('${sku}', ${index})">Branch</button>
             <button class="remove" onclick="removeItem('${sku}')">Remove</button>
           </div>
 
           ${branchPreview}
-          ${renderBranchSplitPanel(sku)}
+          ${!review && (!mixed || index === activeBranchRow) ? renderBranchSplitPanel(sku) : ""}
         </div>
       </div>
     `;
 
+    if(review){
+      row.querySelectorAll("button:not(.remove)").forEach(button => button.disabled = true);
+    }else if(product.members && getCartQty(sku) >= rimMax(product)){
+      row.querySelector(".qtyControls button:last-child").disabled = true;
+    }
     box.appendChild(row);
-  });
+  }
 }
 
 document.getElementById("search").addEventListener("input", () => {
@@ -1821,7 +1905,7 @@ document.getElementById("branchSettingButton").onclick = () => {
   openBranchSetting();
 };
 
-document.getElementById("sendWhatsapp").onclick = () => {
+document.getElementById("sendWhatsapp").onclick = async event => {
   if(Object.keys(cart).length === 0){
     alert("Cart is empty");
     return;
@@ -1837,6 +1921,28 @@ document.getElementById("sendWhatsapp").onclick = () => {
     return;
   }
 
+  const hasRimSets = Object.keys(cart).some(isRimCartEntry);
+  if(hasRimSets){
+    const before = JSON.stringify(cart);
+    const button = event.currentTarget;
+    button.disabled = true;
+    const fresh = await autoRefreshProducts(true);
+    button.disabled = false;
+    if(!fresh){
+      alert("Unable to verify rim availability. Please try again.");
+      return;
+    }
+    if(before !== JSON.stringify(cart) || Object.keys(cart).some(rimReviewReason)){
+      renderCart();
+      alert("Please review your rim selections before sending.");
+      return;
+    }
+  }
+  if(Object.keys(cart).some(key => isSoldOut(getProductBySku(key) || {}))){
+    alert("Please remove sold-out products before sending.");
+    return;
+  }
+
   let totalSets = 0;
   let totalPcs = 0;
   const lines = [
@@ -1847,7 +1953,7 @@ document.getElementById("sendWhatsapp").onclick = () => {
   ];
 
   const validEntries = Object.keys(cart)
-    .map(sku => ({ sku, item: getCartItem(sku), product: products.find(p => p.sku === sku) }))
+    .map(sku => ({ sku, item: getCartItem(sku), product: getProductBySku(sku) }))
     .filter(entry => entry.item && entry.item.qty > 0 && entry.product);
 
   for(let i = 0; i < validEntries.length; i++){
@@ -1867,7 +1973,12 @@ document.getElementById("sendWhatsapp").onclick = () => {
     }
 
     lines.push("");
-    lines.push(`${i + 1}. ${product.description || ""}`);
+    if(product.members){
+      lines.push(`${i + 1}. ${product.description.toUpperCase()} × ${item.qty}`);
+      lines.push(...rimOrderLines(product, item.qty));
+    }else{
+      lines.push(`${i + 1}. ${product.description || ""}`);
+    }
 
     if(branchUsed){
       Object.entries(item.branches)
@@ -1875,7 +1986,7 @@ document.getElementById("sendWhatsapp").onclick = () => {
         .forEach(([name, qty]) => {
           lines.push(`   ${name}: ${qty} ${getProductQtyWord(product, qty)}`);
         });
-    }else{
+    }else if(!product.members){
       lines.push(`   ${getOrderQtyLabel(product)} ${item.qty}`);
     }
   }
@@ -1890,7 +2001,12 @@ document.getElementById("sendWhatsapp").onclick = () => {
   }
   lines.push(`TOTAL ORDER: ${totalParts.join(" / ")}`);
 
-  window.open(`https://wa.me/${customerPhone}?text=${encodeURIComponent(lines.join("\n"))}`, "_blank");
+  const orderUrl = `https://wa.me/${customerPhone}?text=${encodeURIComponent(lines.join("\n"))}`;
+  const opened = window.open(orderUrl, "_blank");
+  if(hasRimSets && !opened){
+    alert("WhatsApp could not open. Allow pop-ups and try again. Your cart is unchanged.");
+    return;
+  }
 
   const oldCartSkus = Object.keys(cart);
 
