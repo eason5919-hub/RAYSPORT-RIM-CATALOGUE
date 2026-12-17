@@ -1956,8 +1956,8 @@ document.getElementById("sendWhatsapp").onclick = async event => {
     .map(sku => ({ sku, item: getCartItem(sku), product: getProductBySku(sku) }))
     .filter(entry => entry.item && entry.item.qty > 0 && entry.product);
 
-  for(let i = 0; i < validEntries.length; i++){
-    const { sku, item, product } = validEntries[i];
+  let itemNumber = 0;
+  for(const { sku, item, product } of validEntries){
     const branchUsed = hasBranchSplit(sku);
     const branchTotal = getBranchTotal(sku);
 
@@ -1972,22 +1972,22 @@ document.getElementById("sendWhatsapp").onclick = async event => {
       totalSets += item.qty;
     }
 
-    lines.push("");
-    if(product.members){
-      lines.push(`${i + 1}. ${product.description.toUpperCase()} × ${item.qty}`);
-      lines.push(...rimOrderLines(product, item.qty));
-    }else{
-      lines.push(`${i + 1}. ${product.description || ""}`);
-    }
-
-    if(branchUsed){
-      Object.entries(item.branches)
-        .filter(([, qty]) => Number(qty) > 0)
-        .forEach(([name, qty]) => {
-          lines.push(`   ${name}: ${qty} ${getProductQtyWord(product, qty)}`);
-        });
-    }else if(!product.members){
-      lines.push(`   ${getOrderQtyLabel(product)} ${item.qty}`);
+    // Number the displayed products separately while counting each set only once.
+    const rows = product.members?.map(member => member.product) || [product];
+    const branches = branchUsed
+      ? Object.entries(item.branches).filter(([, qty]) => Number(qty) > 0)
+      : [];
+    for(const row of rows){
+      lines.push("");
+      lines.push(`${++itemNumber}. ${row.description || ""}`);
+      if(branchUsed){
+        for(const [name, qty] of branches){
+          const rowQty = cartRowQty(sku, qty);
+          lines.push(`   ${name}: ${rowQty} ${getProductQtyWord(row, rowQty)}`);
+        }
+      }else{
+        lines.push(`   ${getOrderQtyLabel(row)} ${cartRowQty(sku, item.qty)}`);
+      }
     }
   }
 
