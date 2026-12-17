@@ -165,7 +165,7 @@
         "excelRow":  "135",
         "description":  "RFT57-A 15X6.5 4X100 ET38 CB73.1 WHITE LP",
         "price":  "RM 668.00",
-        "status":  "Limited",
+        "status":  "Last Set",
         "remark":  "Flow Forming",
         "extraInfo":  "",
         "extraInfoColor":  "#FF0000",
@@ -286,6 +286,38 @@
         "sideOriginal":  "https://drive.google.com/file/d/1Kond1TNxHl9mEkiy5or1CmtZfdHkrQv7/view?usp=sharing",
         "frontImage":  "https://drive.google.com/thumbnail?id=1kbi1s6yoE7pKY-SrRBVgHnl3rQubatts\u0026sz=w1000",
         "sideImage":  "https://drive.google.com/thumbnail?id=1Kond1TNxHl9mEkiy5or1CmtZfdHkrQv7\u0026sz=w1000"
+    },
+    {
+        "sku":  "15X7.0-ROW-157",
+        "category":  "15X7.0",
+        "excelRow":  "157",
+        "description":  "JT072 15X7 8X100/114.3 ET35 CB73.1 HYPER SILVER LIP POLISH",
+        "price":  "RM    625.00",
+        "status":  "Limited",
+        "remark":  "(Offer)",
+        "extraInfo":  "",
+        "extraInfoColor":  "#FF0000",
+        "rowColor":  "",
+        "frontOriginal":  "https://drive.google.com/file/d/1GTNqKd9C1Z1qnDqRTUP9Q0vztovYthKX/view?usp=sharing",
+        "sideOriginal":  "https://drive.google.com/file/d/1ZMT8XNLwRUkIh36kDkFtVWmQdErMXair/view?usp=sharing",
+        "frontImage":  "https://drive.google.com/thumbnail?id=1GTNqKd9C1Z1qnDqRTUP9Q0vztovYthKX\u0026sz=w1000",
+        "sideImage":  "https://drive.google.com/thumbnail?id=1ZMT8XNLwRUkIh36kDkFtVWmQdErMXair\u0026sz=w1000"
+    },
+    {
+        "sku":  "15X7.0-ROW-159",
+        "category":  "15X7.0",
+        "excelRow":  "159",
+        "description":  "JT072 15X7 8X100/114.3 ET35  CB73.1  SUPER CHROME",
+        "price":  "RM 1,090.00",
+        "status":  "Limited",
+        "remark":  "",
+        "extraInfo":  "",
+        "extraInfoColor":  "#FF0000",
+        "rowColor":  "",
+        "frontOriginal":  "https://drive.google.com/file/d/160Ffr36IAex2QlfnjmhbcTm_IxgmStfV/view?usp=sharing",
+        "sideOriginal":  "https://drive.google.com/file/d/1KwFDQLg-9_9XYVTIj1eR01zl-9pmxiHq/view?usp=sharing",
+        "frontImage":  "https://drive.google.com/thumbnail?id=160Ffr36IAex2QlfnjmhbcTm_IxgmStfV\u0026sz=w1000",
+        "sideImage":  "https://drive.google.com/thumbnail?id=1KwFDQLg-9_9XYVTIj1eR01zl-9pmxiHq\u0026sz=w1000"
     },
     {
         "sku":  "15X7.0-ROW-168",
@@ -1822,22 +1854,6 @@
         "sideOriginal":  "https://drive.google.com/file/d/1IqXinygpt5C0_iEeBFlCWMz8ZWtxyTsd/view?usp=sharing",
         "frontImage":  "https://drive.google.com/thumbnail?id=1XvVoFJQpKOR0NpzEFHodcT2uVyhR3CQH\u0026sz=w1000",
         "sideImage":  "https://drive.google.com/thumbnail?id=1IqXinygpt5C0_iEeBFlCWMz8ZWtxyTsd\u0026sz=w1000"
-    },
-    {
-        "sku":  "16X-ROW-245",
-        "category":  "16X",
-        "excelRow":  "245",
-        "description":  "RFT6082 16X7 4X100 ET38 CB73.1 DARK BRONZE MILLING",
-        "price":  "RM    955.00",
-        "status":  "Last Set",
-        "remark":  "Flow Forming",
-        "extraInfo":  "",
-        "extraInfoColor":  "#000000",
-        "rowColor":  "",
-        "frontOriginal":  "https://drive.google.com/file/d/1JaB3JllQqulHeS_vq1FIkT2av7-HctE4/view?usp=sharing",
-        "sideOriginal":  "https://drive.google.com/file/d/1wzOw6B_6RL59NP686KwOgh_VhDarKqvU/view?usp=sharing",
-        "frontImage":  "https://drive.google.com/thumbnail?id=1JaB3JllQqulHeS_vq1FIkT2av7-HctE4\u0026sz=w1000",
-        "sideImage":  "https://drive.google.com/thumbnail?id=1wzOw6B_6RL59NP686KwOgh_VhDarKqvU\u0026sz=w1000"
     },
     {
         "sku":  "16X-ROW-248",
@@ -4618,10 +4634,10 @@
         "extraInfo":  "NEW",
         "extraInfoColor":  "#FF0000",
         "rowColor":  "#EDEDED",
-        "frontOriginal":  "",
-        "sideOriginal":  "",
-        "frontImage":  "",
-        "sideImage":  ""
+        "frontOriginal":  "https://drive.google.com/file/d/1FEslpr1zCQDfEiK6Mtil_5LjLemD40by/view?usp=sharing",
+        "sideOriginal":  "https://drive.google.com/file/d/1CIlVdiV1oztr4ATDf1NUjA2Brqpa2L3d/view?usp=sharing",
+        "frontImage":  "https://drive.google.com/thumbnail?id=1FEslpr1zCQDfEiK6Mtil_5LjLemD40by\u0026sz=w1000",
+        "sideImage":  "https://drive.google.com/thumbnail?id=1CIlVdiV1oztr4ATDf1NUjA2Brqpa2L3d\u0026sz=w1000"
     },
     {
         "sku":  "18X-ROW-271",
@@ -4634,10 +4650,10 @@
         "extraInfo":  "NEW",
         "extraInfoColor":  "#FF0000",
         "rowColor":  "#EDEDED",
-        "frontOriginal":  "",
-        "sideOriginal":  "",
-        "frontImage":  "",
-        "sideImage":  ""
+        "frontOriginal":  "https://drive.google.com/file/d/1CIlVdiV1oztr4ATDf1NUjA2Brqpa2L3d/view?usp=sharing",
+        "sideOriginal":  "https://drive.google.com/file/d/1FEslpr1zCQDfEiK6Mtil_5LjLemD40by/view?usp=sharing",
+        "frontImage":  "https://drive.google.com/thumbnail?id=1CIlVdiV1oztr4ATDf1NUjA2Brqpa2L3d\u0026sz=w1000",
+        "sideImage":  "https://drive.google.com/thumbnail?id=1FEslpr1zCQDfEiK6Mtil_5LjLemD40by\u0026sz=w1000"
     },
     {
         "sku":  "18X-ROW-272",
@@ -4650,10 +4666,10 @@
         "extraInfo":  "NEW",
         "extraInfoColor":  "#FF0000",
         "rowColor":  "#DDEBF7",
-        "frontOriginal":  "",
-        "sideOriginal":  "",
-        "frontImage":  "",
-        "sideImage":  ""
+        "frontOriginal":  "https://drive.google.com/file/d/1OP_y4E0q40N2licyyP2MjbATeEo8W3YI/view?usp=sharing",
+        "sideOriginal":  "https://drive.google.com/file/d/1NT73rVzvR0snbE3OfHwzrZAejT1HddvL/view?usp=sharing",
+        "frontImage":  "https://drive.google.com/thumbnail?id=1OP_y4E0q40N2licyyP2MjbATeEo8W3YI\u0026sz=w1000",
+        "sideImage":  "https://drive.google.com/thumbnail?id=1NT73rVzvR0snbE3OfHwzrZAejT1HddvL\u0026sz=w1000"
     },
     {
         "sku":  "18X-ROW-273",
@@ -4666,10 +4682,10 @@
         "extraInfo":  "NEW",
         "extraInfoColor":  "#FF0000",
         "rowColor":  "#DDEBF7",
-        "frontOriginal":  "",
-        "sideOriginal":  "",
-        "frontImage":  "",
-        "sideImage":  ""
+        "frontOriginal":  "https://drive.google.com/file/d/1NT73rVzvR0snbE3OfHwzrZAejT1HddvL/view?usp=sharing",
+        "sideOriginal":  "https://drive.google.com/file/d/1OP_y4E0q40N2licyyP2MjbATeEo8W3YI/view?usp=sharing",
+        "frontImage":  "https://drive.google.com/thumbnail?id=1NT73rVzvR0snbE3OfHwzrZAejT1HddvL\u0026sz=w1000",
+        "sideImage":  "https://drive.google.com/thumbnail?id=1OP_y4E0q40N2licyyP2MjbATeEo8W3YI\u0026sz=w1000"
     },
     {
         "sku":  "18X-ROW-274",
@@ -4682,10 +4698,10 @@
         "extraInfo":  "NEW",
         "extraInfoColor":  "#FF0000",
         "rowColor":  "#EDEDED",
-        "frontOriginal":  "",
-        "sideOriginal":  "",
-        "frontImage":  "",
-        "sideImage":  ""
+        "frontOriginal":  "https://drive.google.com/file/d/1q-nsu0_V9eRWYkVdwt-dBXirbbY0usjA/view?usp=sharing",
+        "sideOriginal":  "https://drive.google.com/file/d/1QHdLZvlEvDBcKnXNOks3i7vrlW2QlWA2/view?usp=sharing",
+        "frontImage":  "https://drive.google.com/thumbnail?id=1q-nsu0_V9eRWYkVdwt-dBXirbbY0usjA\u0026sz=w1000",
+        "sideImage":  "https://drive.google.com/thumbnail?id=1QHdLZvlEvDBcKnXNOks3i7vrlW2QlWA2\u0026sz=w1000"
     },
     {
         "sku":  "18X-ROW-275",
@@ -4698,10 +4714,10 @@
         "extraInfo":  "NEW",
         "extraInfoColor":  "#FF0000",
         "rowColor":  "#EDEDED",
-        "frontOriginal":  "",
-        "sideOriginal":  "",
-        "frontImage":  "",
-        "sideImage":  ""
+        "frontOriginal":  "https://drive.google.com/file/d/1QHdLZvlEvDBcKnXNOks3i7vrlW2QlWA2/view?usp=sharing",
+        "sideOriginal":  "https://drive.google.com/file/d/1q-nsu0_V9eRWYkVdwt-dBXirbbY0usjA/view?usp=sharing",
+        "frontImage":  "https://drive.google.com/thumbnail?id=1QHdLZvlEvDBcKnXNOks3i7vrlW2QlWA2\u0026sz=w1000",
+        "sideImage":  "https://drive.google.com/thumbnail?id=1q-nsu0_V9eRWYkVdwt-dBXirbbY0usjA\u0026sz=w1000"
     },
     {
         "sku":  "18X-ROW-276",
@@ -4714,10 +4730,10 @@
         "extraInfo":  "NEW",
         "extraInfoColor":  "#FF0000",
         "rowColor":  "#DDEBF7",
-        "frontOriginal":  "",
-        "sideOriginal":  "",
-        "frontImage":  "",
-        "sideImage":  ""
+        "frontOriginal":  "https://drive.google.com/file/d/14fpHhFE7c8uYGqUOxVUO-PDjcc72jwu1/view?usp=sharing",
+        "sideOriginal":  "https://drive.google.com/file/d/1D87bx4NPSaI3mnTx7neqTFn9OwptZkEe/view?usp=sharing",
+        "frontImage":  "https://drive.google.com/thumbnail?id=14fpHhFE7c8uYGqUOxVUO-PDjcc72jwu1\u0026sz=w1000",
+        "sideImage":  "https://drive.google.com/thumbnail?id=1D87bx4NPSaI3mnTx7neqTFn9OwptZkEe\u0026sz=w1000"
     },
     {
         "sku":  "18X-ROW-277",
@@ -4730,10 +4746,10 @@
         "extraInfo":  "NEW",
         "extraInfoColor":  "#FF0000",
         "rowColor":  "#DDEBF7",
-        "frontOriginal":  "",
-        "sideOriginal":  "",
-        "frontImage":  "",
-        "sideImage":  ""
+        "frontOriginal":  "https://drive.google.com/file/d/1D87bx4NPSaI3mnTx7neqTFn9OwptZkEe/view?usp=sharing",
+        "sideOriginal":  "https://drive.google.com/file/d/14fpHhFE7c8uYGqUOxVUO-PDjcc72jwu1/view?usp=sharing",
+        "frontImage":  "https://drive.google.com/thumbnail?id=1D87bx4NPSaI3mnTx7neqTFn9OwptZkEe\u0026sz=w1000",
+        "sideImage":  "https://drive.google.com/thumbnail?id=14fpHhFE7c8uYGqUOxVUO-PDjcc72jwu1\u0026sz=w1000"
     },
     {
         "sku":  "18X-ROW-278",
@@ -4746,26 +4762,10 @@
         "extraInfo":  "NEW",
         "extraInfoColor":  "#FF0000",
         "rowColor":  "",
-        "frontOriginal":  "",
-        "sideOriginal":  "",
-        "frontImage":  "",
-        "sideImage":  ""
-    },
-    {
-        "sku":  "18X-ROW-279",
-        "category":  "18X",
-        "excelRow":  "279",
-        "description":  "RFF-V5 18X9 5X120 ET40 CB72.6 GLOSS BLACK LP",
-        "price":  "RM 1,562.00",
-        "status":  "Limited",
-        "remark":  "Flow Forming",
-        "extraInfo":  "NEW",
-        "extraInfoColor":  "#FF0000",
-        "rowColor":  "",
-        "frontOriginal":  "",
-        "sideOriginal":  "",
-        "frontImage":  "",
-        "sideImage":  ""
+        "frontOriginal":  "https://drive.google.com/file/d/1-kIJXXYJo_jCw15juw5d2gesMQ23m4XO/view?usp=sharing",
+        "sideOriginal":  "https://drive.google.com/file/d/1-kIJXXYJo_jCw15juw5d2gesMQ23m4XO/view?usp=sharing",
+        "frontImage":  "https://drive.google.com/thumbnail?id=1-kIJXXYJo_jCw15juw5d2gesMQ23m4XO\u0026sz=w1000",
+        "sideImage":  "https://drive.google.com/thumbnail?id=1-kIJXXYJo_jCw15juw5d2gesMQ23m4XO\u0026sz=w1000"
     },
     {
         "sku":  "18X-ROW-280",
@@ -4778,10 +4778,10 @@
         "extraInfo":  "NEW",
         "extraInfoColor":  "#FF0000",
         "rowColor":  "",
-        "frontOriginal":  "",
-        "sideOriginal":  "",
-        "frontImage":  "",
-        "sideImage":  ""
+        "frontOriginal":  "https://drive.google.com/file/d/1FcHcG8611HfDM5RzKl8efstyUQh8fL7l/view?usp=sharing",
+        "sideOriginal":  "https://drive.google.com/file/d/1FcHcG8611HfDM5RzKl8efstyUQh8fL7l/view?usp=sharing",
+        "frontImage":  "https://drive.google.com/thumbnail?id=1FcHcG8611HfDM5RzKl8efstyUQh8fL7l\u0026sz=w1000",
+        "sideImage":  "https://drive.google.com/thumbnail?id=1FcHcG8611HfDM5RzKl8efstyUQh8fL7l\u0026sz=w1000"
     },
     {
         "sku":  "18X-ROW-282",
@@ -4794,10 +4794,10 @@
         "extraInfo":  "NEW",
         "extraInfoColor":  "#FF0000",
         "rowColor":  "",
-        "frontOriginal":  "",
-        "sideOriginal":  "",
-        "frontImage":  "",
-        "sideImage":  ""
+        "frontOriginal":  "https://drive.google.com/file/d/1MvdEybnQ_oTVBaxsC_qUFAheI54gisvv/view?usp=sharing",
+        "sideOriginal":  "https://drive.google.com/file/d/1MvdEybnQ_oTVBaxsC_qUFAheI54gisvv/view?usp=sharing",
+        "frontImage":  "https://drive.google.com/thumbnail?id=1MvdEybnQ_oTVBaxsC_qUFAheI54gisvv\u0026sz=w1000",
+        "sideImage":  "https://drive.google.com/thumbnail?id=1MvdEybnQ_oTVBaxsC_qUFAheI54gisvv\u0026sz=w1000"
     },
     {
         "sku":  "18X-ROW-284",
@@ -4974,6 +4974,22 @@
         "sideOriginal":  "https://drive.google.com/file/d/1dG43Gjc_E6uAT5n-kDn4xDssdCRxFNbt/view?usp=sharing",
         "frontImage":  "https://drive.google.com/thumbnail?id=1uemfKC6Jwqw1RZ62gHWf5OH5UsyMTCS9\u0026sz=w1000",
         "sideImage":  "https://drive.google.com/thumbnail?id=1dG43Gjc_E6uAT5n-kDn4xDssdCRxFNbt\u0026sz=w1000"
+    },
+    {
+        "sku":  "18X-ROW-295",
+        "category":  "18X",
+        "excelRow":  "295",
+        "description":  "RFT186 18X8 5X113.1 ET38  CB73.1  HYPER BLACK",
+        "price":  "RM 1,604.00",
+        "status":  "Last Set",
+        "remark":  "Flow Forming",
+        "extraInfo":  "",
+        "extraInfoColor":  "#FF0000",
+        "rowColor":  "",
+        "frontOriginal":  "https://drive.google.com/file/d/1RP1j0q2X1RpUZ_5W3HckNVI_igwRf4OK/view?usp=sharing",
+        "sideOriginal":  "https://drive.google.com/file/d/16o_psydEqm5zQ-eER3Yy2K7jZmqfogkA/view?usp=sharing",
+        "frontImage":  "https://drive.google.com/thumbnail?id=1RP1j0q2X1RpUZ_5W3HckNVI_igwRf4OK\u0026sz=w1000",
+        "sideImage":  "https://drive.google.com/thumbnail?id=16o_psydEqm5zQ-eER3Yy2K7jZmqfogkA\u0026sz=w1000"
     },
     {
         "sku":  "18X-ROW-296",
@@ -6005,7 +6021,7 @@
         "excelRow":  "114",
         "description":  "RFF101 19X8.5 5X113.1 ET40  CB73.1  HYPER BLACK /BLACK LIP POLISH",
         "price":  "RM 1,980.00",
-        "status":  "Limited",
+        "status":  "Last Set",
         "remark":  "Flow Forming  [Front]",
         "extraInfo":  "",
         "extraInfoColor":  "#FF0000",
@@ -6666,10 +6682,10 @@
         "extraInfo":  "NEW",
         "extraInfoColor":  "#FF0000",
         "rowColor":  "#EDEDED",
-        "frontOriginal":  "",
-        "sideOriginal":  "",
-        "frontImage":  "",
-        "sideImage":  ""
+        "frontOriginal":  "https://drive.google.com/file/d/1FEslpr1zCQDfEiK6Mtil_5LjLemD40by/view?usp=sharing",
+        "sideOriginal":  "https://drive.google.com/file/d/1CIlVdiV1oztr4ATDf1NUjA2Brqpa2L3d/view?usp=sharing",
+        "frontImage":  "https://drive.google.com/thumbnail?id=1FEslpr1zCQDfEiK6Mtil_5LjLemD40by\u0026sz=w1000",
+        "sideImage":  "https://drive.google.com/thumbnail?id=1CIlVdiV1oztr4ATDf1NUjA2Brqpa2L3d\u0026sz=w1000"
     },
     {
         "sku":  "NEW ARRIVAL-ROW-865",
@@ -6682,10 +6698,10 @@
         "extraInfo":  "NEW",
         "extraInfoColor":  "#FF0000",
         "rowColor":  "#EDEDED",
-        "frontOriginal":  "",
-        "sideOriginal":  "",
-        "frontImage":  "",
-        "sideImage":  ""
+        "frontOriginal":  "https://drive.google.com/file/d/1CIlVdiV1oztr4ATDf1NUjA2Brqpa2L3d/view?usp=sharing",
+        "sideOriginal":  "https://drive.google.com/file/d/1FEslpr1zCQDfEiK6Mtil_5LjLemD40by/view?usp=sharing",
+        "frontImage":  "https://drive.google.com/thumbnail?id=1CIlVdiV1oztr4ATDf1NUjA2Brqpa2L3d\u0026sz=w1000",
+        "sideImage":  "https://drive.google.com/thumbnail?id=1FEslpr1zCQDfEiK6Mtil_5LjLemD40by\u0026sz=w1000"
     },
     {
         "sku":  "NEW ARRIVAL-ROW-866",
@@ -6698,10 +6714,10 @@
         "extraInfo":  "NEW",
         "extraInfoColor":  "#FF0000",
         "rowColor":  "#DDEBF7",
-        "frontOriginal":  "",
-        "sideOriginal":  "",
-        "frontImage":  "",
-        "sideImage":  ""
+        "frontOriginal":  "https://drive.google.com/file/d/1OP_y4E0q40N2licyyP2MjbATeEo8W3YI/view?usp=sharing",
+        "sideOriginal":  "https://drive.google.com/file/d/1NT73rVzvR0snbE3OfHwzrZAejT1HddvL/view?usp=sharing",
+        "frontImage":  "https://drive.google.com/thumbnail?id=1OP_y4E0q40N2licyyP2MjbATeEo8W3YI\u0026sz=w1000",
+        "sideImage":  "https://drive.google.com/thumbnail?id=1NT73rVzvR0snbE3OfHwzrZAejT1HddvL\u0026sz=w1000"
     },
     {
         "sku":  "NEW ARRIVAL-ROW-867",
@@ -6714,10 +6730,10 @@
         "extraInfo":  "NEW",
         "extraInfoColor":  "#FF0000",
         "rowColor":  "#DDEBF7",
-        "frontOriginal":  "",
-        "sideOriginal":  "",
-        "frontImage":  "",
-        "sideImage":  ""
+        "frontOriginal":  "https://drive.google.com/file/d/1NT73rVzvR0snbE3OfHwzrZAejT1HddvL/view?usp=sharing",
+        "sideOriginal":  "https://drive.google.com/file/d/1OP_y4E0q40N2licyyP2MjbATeEo8W3YI/view?usp=sharing",
+        "frontImage":  "https://drive.google.com/thumbnail?id=1NT73rVzvR0snbE3OfHwzrZAejT1HddvL\u0026sz=w1000",
+        "sideImage":  "https://drive.google.com/thumbnail?id=1OP_y4E0q40N2licyyP2MjbATeEo8W3YI\u0026sz=w1000"
     },
     {
         "sku":  "NEW ARRIVAL-ROW-868",
@@ -6730,10 +6746,10 @@
         "extraInfo":  "NEW",
         "extraInfoColor":  "#FF0000",
         "rowColor":  "#EDEDED",
-        "frontOriginal":  "",
-        "sideOriginal":  "",
-        "frontImage":  "",
-        "sideImage":  ""
+        "frontOriginal":  "https://drive.google.com/file/d/1q-nsu0_V9eRWYkVdwt-dBXirbbY0usjA/view?usp=sharing",
+        "sideOriginal":  "https://drive.google.com/file/d/1QHdLZvlEvDBcKnXNOks3i7vrlW2QlWA2/view?usp=sharing",
+        "frontImage":  "https://drive.google.com/thumbnail?id=1q-nsu0_V9eRWYkVdwt-dBXirbbY0usjA\u0026sz=w1000",
+        "sideImage":  "https://drive.google.com/thumbnail?id=1QHdLZvlEvDBcKnXNOks3i7vrlW2QlWA2\u0026sz=w1000"
     },
     {
         "sku":  "NEW ARRIVAL-ROW-869",
@@ -6746,10 +6762,10 @@
         "extraInfo":  "NEW",
         "extraInfoColor":  "#FF0000",
         "rowColor":  "#EDEDED",
-        "frontOriginal":  "",
-        "sideOriginal":  "",
-        "frontImage":  "",
-        "sideImage":  ""
+        "frontOriginal":  "https://drive.google.com/file/d/1QHdLZvlEvDBcKnXNOks3i7vrlW2QlWA2/view?usp=sharing",
+        "sideOriginal":  "https://drive.google.com/file/d/1q-nsu0_V9eRWYkVdwt-dBXirbbY0usjA/view?usp=sharing",
+        "frontImage":  "https://drive.google.com/thumbnail?id=1QHdLZvlEvDBcKnXNOks3i7vrlW2QlWA2\u0026sz=w1000",
+        "sideImage":  "https://drive.google.com/thumbnail?id=1q-nsu0_V9eRWYkVdwt-dBXirbbY0usjA\u0026sz=w1000"
     },
     {
         "sku":  "NEW ARRIVAL-ROW-870",
@@ -6762,10 +6778,10 @@
         "extraInfo":  "NEW",
         "extraInfoColor":  "#FF0000",
         "rowColor":  "#DDEBF7",
-        "frontOriginal":  "",
-        "sideOriginal":  "",
-        "frontImage":  "",
-        "sideImage":  ""
+        "frontOriginal":  "https://drive.google.com/file/d/14fpHhFE7c8uYGqUOxVUO-PDjcc72jwu1/view?usp=sharing",
+        "sideOriginal":  "https://drive.google.com/file/d/1D87bx4NPSaI3mnTx7neqTFn9OwptZkEe/view?usp=sharing",
+        "frontImage":  "https://drive.google.com/thumbnail?id=14fpHhFE7c8uYGqUOxVUO-PDjcc72jwu1\u0026sz=w1000",
+        "sideImage":  "https://drive.google.com/thumbnail?id=1D87bx4NPSaI3mnTx7neqTFn9OwptZkEe\u0026sz=w1000"
     },
     {
         "sku":  "NEW ARRIVAL-ROW-871",
@@ -6778,10 +6794,10 @@
         "extraInfo":  "NEW",
         "extraInfoColor":  "#FF0000",
         "rowColor":  "#DDEBF7",
-        "frontOriginal":  "",
-        "sideOriginal":  "",
-        "frontImage":  "",
-        "sideImage":  ""
+        "frontOriginal":  "https://drive.google.com/file/d/1D87bx4NPSaI3mnTx7neqTFn9OwptZkEe/view?usp=sharing",
+        "sideOriginal":  "https://drive.google.com/file/d/14fpHhFE7c8uYGqUOxVUO-PDjcc72jwu1/view?usp=sharing",
+        "frontImage":  "https://drive.google.com/thumbnail?id=1D87bx4NPSaI3mnTx7neqTFn9OwptZkEe\u0026sz=w1000",
+        "sideImage":  "https://drive.google.com/thumbnail?id=14fpHhFE7c8uYGqUOxVUO-PDjcc72jwu1\u0026sz=w1000"
     },
     {
         "sku":  "NEW ARRIVAL-ROW-872",
@@ -6794,26 +6810,10 @@
         "extraInfo":  "NEW",
         "extraInfoColor":  "#FF0000",
         "rowColor":  "",
-        "frontOriginal":  "",
-        "sideOriginal":  "",
-        "frontImage":  "",
-        "sideImage":  ""
-    },
-    {
-        "sku":  "NEW ARRIVAL-ROW-873",
-        "category":  "NEW ARRIVAL",
-        "excelRow":  "873",
-        "description":  "RFF-V5 18X9 5X120 ET40 CB72.6 GLOSS BLACK LP",
-        "price":  "RM  1,562.00",
-        "status":  "Limited",
-        "remark":  "Flow Forming",
-        "extraInfo":  "NEW",
-        "extraInfoColor":  "#FF0000",
-        "rowColor":  "",
-        "frontOriginal":  "",
-        "sideOriginal":  "",
-        "frontImage":  "",
-        "sideImage":  ""
+        "frontOriginal":  "https://drive.google.com/file/d/1-kIJXXYJo_jCw15juw5d2gesMQ23m4XO/view?usp=sharing",
+        "sideOriginal":  "https://drive.google.com/file/d/1-kIJXXYJo_jCw15juw5d2gesMQ23m4XO/view?usp=sharing",
+        "frontImage":  "https://drive.google.com/thumbnail?id=1-kIJXXYJo_jCw15juw5d2gesMQ23m4XO\u0026sz=w1000",
+        "sideImage":  "https://drive.google.com/thumbnail?id=1-kIJXXYJo_jCw15juw5d2gesMQ23m4XO\u0026sz=w1000"
     },
     {
         "sku":  "NEW ARRIVAL-ROW-874",
@@ -6826,10 +6826,10 @@
         "extraInfo":  "NEW",
         "extraInfoColor":  "#FF0000",
         "rowColor":  "",
-        "frontOriginal":  "",
-        "sideOriginal":  "",
-        "frontImage":  "",
-        "sideImage":  ""
+        "frontOriginal":  "https://drive.google.com/file/d/1FcHcG8611HfDM5RzKl8efstyUQh8fL7l/view?usp=sharing",
+        "sideOriginal":  "https://drive.google.com/file/d/1FcHcG8611HfDM5RzKl8efstyUQh8fL7l/view?usp=sharing",
+        "frontImage":  "https://drive.google.com/thumbnail?id=1FcHcG8611HfDM5RzKl8efstyUQh8fL7l\u0026sz=w1000",
+        "sideImage":  "https://drive.google.com/thumbnail?id=1FcHcG8611HfDM5RzKl8efstyUQh8fL7l\u0026sz=w1000"
     },
     {
         "sku":  "NEW ARRIVAL-ROW-876",
@@ -6842,10 +6842,10 @@
         "extraInfo":  "NEW",
         "extraInfoColor":  "#FF0000",
         "rowColor":  "",
-        "frontOriginal":  "",
-        "sideOriginal":  "",
-        "frontImage":  "",
-        "sideImage":  ""
+        "frontOriginal":  "https://drive.google.com/file/d/1MvdEybnQ_oTVBaxsC_qUFAheI54gisvv/view?usp=sharing",
+        "sideOriginal":  "https://drive.google.com/file/d/1MvdEybnQ_oTVBaxsC_qUFAheI54gisvv/view?usp=sharing",
+        "frontImage":  "https://drive.google.com/thumbnail?id=1MvdEybnQ_oTVBaxsC_qUFAheI54gisvv\u0026sz=w1000",
+        "sideImage":  "https://drive.google.com/thumbnail?id=1MvdEybnQ_oTVBaxsC_qUFAheI54gisvv\u0026sz=w1000"
     },
     {
         "sku":  "FORGED-ROW-9",
