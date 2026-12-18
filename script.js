@@ -1044,8 +1044,8 @@ function renderQuickBranchDropdown(product){
       <h4>Branch Qty</h4>
       ${rows.join("")}
       <div class="branchEditorActions">
-        <button type="button" ontouchstart="rememberControlTouch(event)" ontouchend="tapSaveQuickBranchDropdown(event, '${product.sku}')" onclick="tapSaveQuickBranchDropdown(event, '${product.sku}')">${buttonLabel}</button>
         <button type="button" onclick="cancelQuickBranchDropdown('${product.sku}')">Cancel</button>
+        <button type="button" ontouchstart="rememberControlTouch(event)" ontouchend="tapSaveQuickBranchDropdown(event, '${product.sku}')" onclick="tapSaveQuickBranchDropdown(event, '${product.sku}')">${buttonLabel}</button>
       </div>
     </div>
   `;

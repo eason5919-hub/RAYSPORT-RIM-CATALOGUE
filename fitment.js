@@ -625,8 +625,8 @@ function renderFitmentOrderControls(product){
         <h6>Branch Qty</h6>
         ${rows}
         <div class="fitmentBranchActions">
-          <button type="button" data-fitment-save-order="${sku}">Update Cart</button>
           <button type="button" data-fitment-cancel-order="${sku}">Cancel</button>
+          <button type="button" data-fitment-save-order="${sku}">Update Cart</button>
         </div>
       </div>
     `;
