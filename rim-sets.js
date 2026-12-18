@@ -170,9 +170,12 @@ function readRimSpecs(product, description, code){
   if(code === "19RMDM193-5.4" && Number(width) !== 9.5) return null;
   // Keep the verified RFF101 offset variants separate even in a partial export.
   const variant = /^19RRFF101-[12]\.[1-4]$/.test(code) ? code.split(".")[0] : "";
-  const key = JSON.stringify([model, diameter, pcd, Number(bore), finish, variant,
-    rimText(product.colour || product.color), rimText(product.finish)]);
-  return {model, key};
+  const common = [diameter, pcd, Number(bore), finish, variant,
+    rimText(product.colour || product.color), rimText(product.finish)];
+  const key = JSON.stringify([model, ...common]);
+  const fitKey = JSON.stringify(common);
+  const letterVariant = model.match(/^(.+?)\s*-\s*([A-Z])$/);
+  return {model, key, fitKey, letterVariant};
 }
 
 function rimCodeSequence(code){
@@ -184,9 +187,23 @@ function rimCodeSequence(code){
 
 function rimMatchCandidates(part, parts){
   if(!part.spec) return [];
-  const compatible = parts.filter(other =>
-    other.side !== part.side && other.spec?.key === part.spec.key
-  );
+  const compatible = parts.filter(other => {
+    if(other.side === part.side || !other.spec) return false;
+    if(other.spec.key === part.spec.key) return true;
+    // Some genuine front/rear variants use consecutive model letters,
+    // such as RFT6082-A/B and RFT6082-F/G. Keep the exact model names.
+    // Every remaining specification (including finish) must agree.
+    const a = part.spec.letterVariant, b = other.spec.letterVariant;
+    if(!a || !b || a[1] !== b[1] || part.spec.fitKey !== other.spec.fitKey) return false;
+    const direction = part.side === "FRONT" ? 1 : -1;
+    if(b[2].charCodeAt(0) !== a[2].charCodeAt(0) + direction) return false;
+    // Verified product codes, when both are known, must corroborate
+    // the variant relationship. The mutual unique-match check still applies.
+    if(part.sequence && other.sequence &&
+        (part.sequence.prefix !== other.sequence.prefix ||
+         other.sequence.suffix !== part.sequence.suffix + direction)) return false;
+    return true;
+  });
   // A unique specification match needs no code convention. Only break
   // ties when all codes are known, before looking at permissions or stock.
   if(compatible.length < 2 || !part.sequence || compatible.some(other => !other.sequence)) return compatible;
