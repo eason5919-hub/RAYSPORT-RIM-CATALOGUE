@@ -430,8 +430,7 @@ function orderedRimGroups(part){
 function renderRimCardControls(part, groups){
   return groups.map(group => `
     <div data-rim-key="${group.sku}" data-row-index="${group.members.indexOf(part)}">
-      ${part.choices.length > 1 ? `
-        <span class="rimSetChoice">${rimLabels[group.type][0]}</span>` : ""}
+      <span class="rimSetChoice">${rimLabels[group.type][0]}</span>
       ${renderProductStepper(group, group.members.indexOf(part))}
     </div>`).join("");
 }
