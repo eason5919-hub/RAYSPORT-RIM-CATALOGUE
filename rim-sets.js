@@ -358,11 +358,23 @@ function showRimChoices(sku){
     <h3 id="rimDialogTitle">${escapeHtml(part.spec.model)} — Set configuration</h3>
     ${rows.join("")}
     <div class="rimDetails"></div>
-    ${branches.length ? `<label>Branch<select name="rimBranch">${branches.map(name => `<option>${escapeHtml(name)}</option>`).join("")}</select></label>` : ""}
+    ${branches.length ? `<label>Branch<select name="rimBranch" required>
+      <option value="" selected disabled>SELECT BRANCH</option>
+      ${branches.map(name => `<option value="${escapeHtml(name)}">${escapeHtml(name)}</option>`).join("")}
+    </select></label>` : ""}
     <div class="branchEditorActions">
       <button type="button" class="rimCancel">Cancel</button>
       <button type="button" class="rimAdd">Add to Cart</button>
     </div>`;
+  const branchSelect = dialog.querySelector('[name="rimBranch"]');
+  const addButton = dialog.querySelector(".rimAdd");
+  function validBranch(){
+    return !branchSelect || getActiveBranchNames().includes(branchSelect.value);
+  }
+  if(branchSelect){
+    addButton.disabled = true;
+    branchSelect.onchange = () => { addButton.disabled = !validBranch(); };
+  }
   function selection(){
     const type = dialog.querySelector('[name="rimChoice"]:checked')?.value;
     return choices.find(group => group.type === type);
@@ -379,8 +391,8 @@ function showRimChoices(sku){
     if(event.target.name === "rimChoice") showDetails();
   };
   dialog.querySelector(".rimCancel").onclick = () => dialog.close();
-  dialog.querySelector(".rimAdd").onclick = () => {
-    if(!dialog.open) return;
+  addButton.onclick = () => {
+    if(!dialog.open || !validBranch()) return;
     const selected = selection();
     if(!availableRimChoices(rimBySku.get(sku)).includes(selected)){
       dialog.close();
@@ -392,8 +404,8 @@ function showRimChoices(sku){
       signature:selected.signature,
       products:selected.members.map(member => member.product)
     }};
-    if(branches.length){
-      const name = dialog.querySelector('[name="rimBranch"]').value;
+    if(branchSelect){
+      const name = branchSelect.value;
       item.branches[name] = (item.branches[name] || 0) + 1;
     }
     item.qty++;
