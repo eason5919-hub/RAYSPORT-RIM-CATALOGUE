@@ -1,5 +1,21 @@
 [
     {
+        "sku":  "15X6.5-ROW-77",
+        "category":  "15X6.5",
+        "excelRow":  "77",
+        "description":  "RFF001-A 15X6.5 8X100/114.3 ET35  CB73.1  GLOSS BLACK MILLING",
+        "price":  "RM 940.00",
+        "status":  "Limited",
+        "remark":  "Flow Forming",
+        "extraInfo":  "",
+        "extraInfoColor":  "#FF0000",
+        "rowColor":  "",
+        "frontOriginal":  "https://drive.google.com/file/d/1HfBCv8coHGeocsAFGJQkJPIGD9uRsoqj/view?usp=sharing",
+        "sideOriginal":  "https://drive.google.com/file/d/1FN6S08-LFLDnBX17_MMs2gtrlmJMqx-T/view?usp=sharing",
+        "frontImage":  "https://drive.google.com/thumbnail?id=1HfBCv8coHGeocsAFGJQkJPIGD9uRsoqj\u0026sz=w1000",
+        "sideImage":  "https://drive.google.com/thumbnail?id=1FN6S08-LFLDnBX17_MMs2gtrlmJMqx-T\u0026sz=w1000"
+    },
+    {
         "sku":  "15X6.5-ROW-78",
         "category":  "15X6.5",
         "excelRow":  "78",
@@ -494,6 +510,22 @@
         "sideOriginal":  "https://drive.google.com/file/d/1iUNkZaKs0gMLpYzO0EtIRXa1FqAk8LV1/view?usp=sharing",
         "frontImage":  "https://drive.google.com/thumbnail?id=1A5155r0ISyh8z63TEQoK3UC2JtmlKARe\u0026sz=w1000",
         "sideImage":  "https://drive.google.com/thumbnail?id=1iUNkZaKs0gMLpYzO0EtIRXa1FqAk8LV1\u0026sz=w1000"
+    },
+    {
+        "sku":  "15X7.0-ROW-203",
+        "category":  "15X7.0",
+        "excelRow":  "203",
+        "description":  "RFF001 15X7 8X100/114.3 ET38  CB73.1  GLOSS BLACK MILLING",
+        "price":  "RM    980.00",
+        "status":  "Limited",
+        "remark":  "Flow Forming",
+        "extraInfo":  "",
+        "extraInfoColor":  "#FF0000",
+        "rowColor":  "",
+        "frontOriginal":  "https://drive.google.com/file/d/1iB1jZ2P505fxjP5XDK5O28-L2RhkHboG/view?usp=sharing",
+        "sideOriginal":  "https://drive.google.com/file/d/1MhuNxANQcNh5gDlFqQOrbRlGBDD7C-M6/view?usp=sharing",
+        "frontImage":  "https://drive.google.com/thumbnail?id=1iB1jZ2P505fxjP5XDK5O28-L2RhkHboG\u0026sz=w1000",
+        "sideImage":  "https://drive.google.com/thumbnail?id=1MhuNxANQcNh5gDlFqQOrbRlGBDD7C-M6\u0026sz=w1000"
     },
     {
         "sku":  "15X7.0-ROW-205",
@@ -1406,6 +1438,22 @@
         "sideOriginal":  "https://drive.google.com/file/d/1h9wML6y2A9SkX8o6oMSXT7sMMAeMNV4i/view?usp=sharing",
         "frontImage":  "https://drive.google.com/thumbnail?id=1dhanQdBQHLp2F6_GkdNy4V-GiEGcLLj0\u0026sz=w1000",
         "sideImage":  "https://drive.google.com/thumbnail?id=1h9wML6y2A9SkX8o6oMSXT7sMMAeMNV4i\u0026sz=w1000"
+    },
+    {
+        "sku":  "16X-ROW-188",
+        "category":  "16X",
+        "excelRow":  "188",
+        "description":  "RFF105 16X7 5X100 ET38 CB73.1 HYPER BLACK LIP POLISH",
+        "price":  "RM    895.00",
+        "status":  "Limited",
+        "remark":  "Flow Forming",
+        "extraInfo":  "",
+        "extraInfoColor":  "#FF0000",
+        "rowColor":  "",
+        "frontOriginal":  "",
+        "sideOriginal":  "",
+        "frontImage":  "",
+        "sideImage":  ""
     },
     {
         "sku":  "16X-ROW-189",
@@ -4240,6 +4288,38 @@
         "sideImage":  "https://drive.google.com/thumbnail?id=1rl8esEnUiv5X5hyVN1qXNqdr6IB1HePe\u0026sz=w1000"
     },
     {
+        "sku":  "18X-ROW-164",
+        "category":  "18X",
+        "excelRow":  "164",
+        "description":  "RFF005 18X8 5X113.1 ET38  CB73.1  GLOSS BLACK",
+        "price":  "RM 1,562.00",
+        "status":  "Limited",
+        "remark":  "Flow Forming",
+        "extraInfo":  "",
+        "extraInfoColor":  "#FF0000",
+        "rowColor":  "",
+        "frontOriginal":  "https://drive.google.com/file/d/14uY030CJso3BNUTBaIY-OeVvuIXMdNWK/view?usp=sharing",
+        "sideOriginal":  "https://drive.google.com/file/d/1MznJhWVxTLLEuB-HJ-faFNQL6iw18J-6/view?usp=sharing",
+        "frontImage":  "https://drive.google.com/thumbnail?id=14uY030CJso3BNUTBaIY-OeVvuIXMdNWK\u0026sz=w1000",
+        "sideImage":  "https://drive.google.com/thumbnail?id=1MznJhWVxTLLEuB-HJ-faFNQL6iw18J-6\u0026sz=w1000"
+    },
+    {
+        "sku":  "18X-ROW-165",
+        "category":  "18X",
+        "excelRow":  "165",
+        "description":  "RFF005 18X8 5X113.1 ET38  CB73.1  HYPER BLACK",
+        "price":  "RM 1,562.00",
+        "status":  "Last Set",
+        "remark":  "Flow Forming",
+        "extraInfo":  "",
+        "extraInfoColor":  "#FF0000",
+        "rowColor":  "",
+        "frontOriginal":  "https://drive.google.com/file/d/1ZKLtcL9bHm_MSRE1Ww341NVXxVItx6NA/view?usp=sharing",
+        "sideOriginal":  "https://drive.google.com/file/d/1pcp7_jYh7qQFVeoY2UtIS3BO9sLIm1z2/view?usp=sharing",
+        "frontImage":  "https://drive.google.com/thumbnail?id=1ZKLtcL9bHm_MSRE1Ww341NVXxVItx6NA\u0026sz=w1000",
+        "sideImage":  "https://drive.google.com/thumbnail?id=1pcp7_jYh7qQFVeoY2UtIS3BO9sLIm1z2\u0026sz=w1000"
+    },
+    {
         "sku":  "18X-ROW-167",
         "category":  "18X",
         "excelRow":  "167",
@@ -4757,7 +4837,7 @@
         "excelRow":  "278",
         "description":  "RFF-V5 18X8 5X113.1 ET40 CB73.1 CHROME",
         "price":  "RM 1,960.00",
-        "status":  "Limited",
+        "status":  "Available",
         "remark":  "Flow Forming",
         "extraInfo":  "NEW",
         "extraInfoColor":  "#FF0000",
@@ -4766,6 +4846,22 @@
         "sideOriginal":  "https://drive.google.com/file/d/1-kIJXXYJo_jCw15juw5d2gesMQ23m4XO/view?usp=sharing",
         "frontImage":  "https://drive.google.com/thumbnail?id=1-kIJXXYJo_jCw15juw5d2gesMQ23m4XO\u0026sz=w1000",
         "sideImage":  "https://drive.google.com/thumbnail?id=1-kIJXXYJo_jCw15juw5d2gesMQ23m4XO\u0026sz=w1000"
+    },
+    {
+        "sku":  "18X-ROW-279",
+        "category":  "18X",
+        "excelRow":  "279",
+        "description":  "RFF-V5 18X9 5X120 ET40 CB72.6 GLOSS BLACK LP",
+        "price":  "RM 1,562.00",
+        "status":  "Limited",
+        "remark":  "Flow Forming",
+        "extraInfo":  "NEW",
+        "extraInfoColor":  "#FF0000",
+        "rowColor":  "",
+        "frontOriginal":  "https://drive.google.com/file/d/157cvrA0HzVPCc5WYBlb4t2mSS4Eye0DD/view?usp=sharing",
+        "sideOriginal":  "https://drive.google.com/file/d/157cvrA0HzVPCc5WYBlb4t2mSS4Eye0DD/view?usp=sharing",
+        "frontImage":  "https://drive.google.com/thumbnail?id=157cvrA0HzVPCc5WYBlb4t2mSS4Eye0DD\u0026sz=w1000",
+        "sideImage":  "https://drive.google.com/thumbnail?id=157cvrA0HzVPCc5WYBlb4t2mSS4Eye0DD\u0026sz=w1000"
     },
     {
         "sku":  "18X-ROW-280",
@@ -6949,7 +7045,7 @@
         "excelRow":  "872",
         "description":  "RFF-V5 18X8 5X113.1 ET40 CB73.1 CHROME",
         "price":  "RM  1,960.00",
-        "status":  "Limited",
+        "status":  "Available",
         "remark":  "Flow Forming",
         "extraInfo":  "NEW",
         "extraInfoColor":  "#FF0000",
@@ -6958,6 +7054,22 @@
         "sideOriginal":  "https://drive.google.com/file/d/1-kIJXXYJo_jCw15juw5d2gesMQ23m4XO/view?usp=sharing",
         "frontImage":  "https://drive.google.com/thumbnail?id=1-kIJXXYJo_jCw15juw5d2gesMQ23m4XO\u0026sz=w1000",
         "sideImage":  "https://drive.google.com/thumbnail?id=1-kIJXXYJo_jCw15juw5d2gesMQ23m4XO\u0026sz=w1000"
+    },
+    {
+        "sku":  "NEW ARRIVAL-ROW-873",
+        "category":  "NEW ARRIVAL",
+        "excelRow":  "873",
+        "description":  "RFF-V5 18X9 5X120 ET40 CB72.6 GLOSS BLACK LP",
+        "price":  "RM  1,562.00",
+        "status":  "Limited",
+        "remark":  "Flow Forming",
+        "extraInfo":  "NEW",
+        "extraInfoColor":  "#FF0000",
+        "rowColor":  "",
+        "frontOriginal":  "https://drive.google.com/file/d/157cvrA0HzVPCc5WYBlb4t2mSS4Eye0DD/view?usp=sharing",
+        "sideOriginal":  "https://drive.google.com/file/d/157cvrA0HzVPCc5WYBlb4t2mSS4Eye0DD/view?usp=sharing",
+        "frontImage":  "https://drive.google.com/thumbnail?id=157cvrA0HzVPCc5WYBlb4t2mSS4Eye0DD\u0026sz=w1000",
+        "sideImage":  "https://drive.google.com/thumbnail?id=157cvrA0HzVPCc5WYBlb4t2mSS4Eye0DD\u0026sz=w1000"
     },
     {
         "sku":  "NEW ARRIVAL-ROW-874",
