@@ -219,8 +219,10 @@ function rimCodesForCatalogue(list){
   // unique 18X listing and its New Arrival copy for each confirmed size.
   const codes = new Map(rimCodes);
   for(const [code, side, description] of [
-    ["18RRFFV5-1.9", "FRONT", "RFF-V5 18X8 5X120 ET32 CB72.6 GLOSS BLACK LP"],
-    ["18RRFFV5-1.91", "REAR", "RFF-V5 18X9 5X120 ET40 CB72.6 GLOSS BLACK LP"]
+    ["18RRFFV5-1.9", "FRONT", "RFF-V5 18X8 5X113.1 ET40 CB73.1 CHROME"],
+    ["18RRFFV5-1.91", "REAR", "RFF-V5 18X9 5X113.1 ET40 CB73.1 CHROME"],
+    ["18RRFFV5-2.1", "FRONT", "RFF-V5 18X8 5X120 ET32 CB72.6 GLOSS BLACK LP"],
+    ["18RRFFV5-2.2", "REAR", "RFF-V5 18X9 5X120 ET40 CB72.6 GLOSS BLACK LP"]
   ]){
     const rows = list.filter(p => (p.category === "18X" || p.category === "NEW ARRIVAL") &&
       rimText(p.description) === description);
