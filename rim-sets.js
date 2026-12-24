@@ -214,6 +214,22 @@ function rimMatchCandidates(part, parts){
   return consecutive.length ? consecutive : compatible;
 }
 
+function rimCodesForCatalogue(list){
+  // These RFF-V5 listings move between rows on export. Only alias a
+  // unique 18X listing and its New Arrival copy for each confirmed size.
+  const codes = new Map(rimCodes);
+  for(const [code, side, description] of [
+    ["18RRFFV5-1.9", "FRONT", "RFF-V5 18X8 5X120 ET32 CB72.6 GLOSS BLACK LP"],
+    ["18RRFFV5-1.91", "REAR", "RFF-V5 18X9 5X120 ET40 CB72.6 GLOSS BLACK LP"]
+  ]){
+    const rows = list.filter(p => (p.category === "18X" || p.category === "NEW ARRIVAL") &&
+      rimText(p.description) === description);
+    if(new Set(rows.map(p => p.category)).size !== rows.length) continue;
+    for(const row of rows) codes.set(row.sku, {code, side, description});
+  }
+  return codes;
+}
+
 function indexRimSets(list){
   // A refreshed catalogue invalidates the choices in an open dialog.
   const dialog = document.querySelector(".rimDialog[open]");
@@ -223,6 +239,7 @@ function indexRimSets(list){
   }
   rimBySku.clear();
   rimGroups.clear();
+  const codes = rimCodesForCatalogue(list);
   const components = new Map();
   const seen = new Set();
   const duplicates = new Set();
@@ -232,7 +249,7 @@ function indexRimSets(list){
     const tags = readRimRemark(product);
     if(!tags) continue;
     const description = rimText(product.description);
-    const ref = rimCodes.get(product.sku);
+    const ref = codes.get(product.sku);
     const verified = ref && ref.side === tags.side && ref.description === description;
     const code = verified ? ref.code : product.sku;
     const spec = readRimSpecs(product, description, verified ? code : "");
