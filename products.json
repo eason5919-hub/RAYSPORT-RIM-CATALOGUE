@@ -2208,22 +2208,6 @@
         "sideImage":  "https://drive.google.com/thumbnail?id=1FvxAiK6evYju7TJGQKIiz7kyUuIFMvHT\u0026sz=w1000"
     },
     {
-        "sku":  "17X-ROW-246",
-        "category":  "17X",
-        "excelRow":  "246",
-        "description":  "MDM014 17X8 4X100 ET38 CB73.1  WHITE (SPOON)",
-        "price":  "RM 1,100.00",
-        "status":  "Last Set",
-        "remark":  "Flow Forming",
-        "extraInfo":  "",
-        "extraInfoColor":  "#FF0000",
-        "rowColor":  "",
-        "frontOriginal":  "https://drive.google.com/file/d/1baP04OCocxROsMipg7WF9bO90ixuMape/view",
-        "sideOriginal":  "https://drive.google.com/file/d/11yAlCWpLr5bXp4vOag5EgzQG-c35OGZy/view",
-        "frontImage":  "https://drive.google.com/thumbnail?id=1baP04OCocxROsMipg7WF9bO90ixuMape\u0026sz=w1000",
-        "sideImage":  "https://drive.google.com/thumbnail?id=11yAlCWpLr5bXp4vOag5EgzQG-c35OGZy\u0026sz=w1000"
-    },
-    {
         "sku":  "17X-ROW-248",
         "category":  "17X",
         "excelRow":  "248",
@@ -4293,7 +4277,7 @@
         "excelRow":  "234",
         "description":  "RFF112 18X8.5 5X100 ET42  CB73.1  GLOSS BLACK",
         "price":  "RM 1,041.68",
-        "status":  "Limited",
+        "status":  "Last Set",
         "remark":  "Flow Forming  (Offer)",
         "extraInfo":  "",
         "extraInfoColor":  "#FF0000",
