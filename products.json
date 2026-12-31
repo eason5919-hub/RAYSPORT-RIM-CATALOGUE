@@ -213,7 +213,7 @@
         "excelRow":  "157",
         "description":  "JT072 15X7 8X100/114.3 ET35 CB73.1 HYPER SILVER LIP POLISH",
         "price":  "RM    625.00",
-        "status":  "Limited",
+        "status":  "Last Set",
         "remark":  "(Offer)",
         "extraInfo":  "",
         "extraInfoColor":  "#FF0000",
@@ -1726,22 +1726,6 @@
         "sideOriginal":  "https://drive.google.com/file/d/1OPd5sGbILCzh2xcvSuG2z_sp8chyzIFJ/view?usp=sharing",
         "frontImage":  "https://drive.google.com/thumbnail?id=19vE-n9FPAWLMhJ_VDYFylCELRL4Xg_kT\u0026sz=w1000",
         "sideImage":  "https://drive.google.com/thumbnail?id=1OPd5sGbILCzh2xcvSuG2z_sp8chyzIFJ\u0026sz=w1000"
-    },
-    {
-        "sku":  "16X-ROW-277",
-        "category":  "16X",
-        "excelRow":  "277",
-        "description":  "SR6225 16X7 4X100 ET38 CB73.1 HYPER BLACK MILLING",
-        "price":  "RM    935.00",
-        "status":  "Last Set",
-        "remark":  "",
-        "extraInfo":  "",
-        "extraInfoColor":  "#FF0000",
-        "rowColor":  "",
-        "frontOriginal":  "https://drive.google.com/file/d/1cElOqR8r--I4sM5gYuhUlle5uJXAOdsF/view?usp=sharing",
-        "sideOriginal":  "https://drive.google.com/file/d/1U6IdQrRPV2P1QnePU26mjw1o6JtUgQQ5/view?usp=sharing",
-        "frontImage":  "https://drive.google.com/thumbnail?id=1cElOqR8r--I4sM5gYuhUlle5uJXAOdsF\u0026sz=w1000",
-        "sideImage":  "https://drive.google.com/thumbnail?id=1U6IdQrRPV2P1QnePU26mjw1o6JtUgQQ5\u0026sz=w1000"
     },
     {
         "sku":  "16X-ROW-290",
@@ -4174,22 +4158,6 @@
         "sideOriginal":  "https://drive.google.com/file/d/1QxF1b2GihxYhbY8Mv0VzVus3U3bCIbF4/view?usp=sharing",
         "frontImage":  "https://drive.google.com/thumbnail?id=1rUnq0xPjC9NubFqTksNb5p2HMeD-Pts1\u0026sz=w1000",
         "sideImage":  "https://drive.google.com/thumbnail?id=1QxF1b2GihxYhbY8Mv0VzVus3U3bCIbF4\u0026sz=w1000"
-    },
-    {
-        "sku":  "18X-ROW-196",
-        "category":  "18X",
-        "excelRow":  "196",
-        "description":  "RFF037 18X8.5 5X113.1 ET38  CB73.1  CANDY RED/MILLING",
-        "price":  "RM 1,562.00",
-        "status":  "Last Set",
-        "remark":  "Flow Forming",
-        "extraInfo":  "",
-        "extraInfoColor":  "#FF0000",
-        "rowColor":  "",
-        "frontOriginal":  "https://drive.google.com/file/d/1Rh5lRcmJa0nuljkCLwIpfHsYONE0a9Z_/view?usp=sharing",
-        "sideOriginal":  "https://drive.google.com/file/d/1ir2eQVxw_8-f2otBy6DAem9hHePuR8BX/view?usp=sharing",
-        "frontImage":  "https://drive.google.com/thumbnail?id=1Rh5lRcmJa0nuljkCLwIpfHsYONE0a9Z_\u0026sz=w1000",
-        "sideImage":  "https://drive.google.com/thumbnail?id=1ir2eQVxw_8-f2otBy6DAem9hHePuR8BX\u0026sz=w1000"
     },
     {
         "sku":  "18X-ROW-217",
@@ -6629,7 +6597,7 @@
         "excelRow":  "449",
         "description":  "SR6225 16X7 4X100 ET38 CB73.1 HYPER BLACK MILLING",
         "price":  "RM     935.00",
-        "status":  "Last Set",
+        "status":  "Sold Out",
         "remark":  "",
         "extraInfo":  "",
         "extraInfoColor":  "#FF0000",
