@@ -1520,22 +1520,6 @@
         "sideImage":  "https://drive.google.com/thumbnail?id=1DSBUtBOuv-q0_qoF3SzVCSLvfmc74neO\u0026sz=w1000"
     },
     {
-        "sku":  "16X-ROW-242",
-        "category":  "16X",
-        "excelRow":  "242",
-        "description":  "RFT6082 16X7 4X100 ET38 CB73.1 DARK BRONZE",
-        "price":  "RM    875.00",
-        "status":  "Last Set",
-        "remark":  "Flow Forming",
-        "extraInfo":  "",
-        "extraInfoColor":  "#FF0000",
-        "rowColor":  "",
-        "frontOriginal":  "https://drive.google.com/file/d/1VdkE43mSpwEEYwSjOTtBQilfPEp_gC8k/view?usp=sharing",
-        "sideOriginal":  "https://drive.google.com/file/d/1R6xDpb3wsf_OBdSYMzn6Jpj0Brnp0KRc/view?usp=sharing",
-        "frontImage":  "https://drive.google.com/thumbnail?id=1VdkE43mSpwEEYwSjOTtBQilfPEp_gC8k\u0026sz=w1000",
-        "sideImage":  "https://drive.google.com/thumbnail?id=1R6xDpb3wsf_OBdSYMzn6Jpj0Brnp0KRc\u0026sz=w1000"
-    },
-    {
         "sku":  "16X-ROW-243",
         "category":  "16X",
         "excelRow":  "243",
@@ -3614,22 +3598,6 @@
         "sideOriginal":  "https://drive.google.com/file/d/1H1Omf_zQ9CosMQ1s9ugLoF-rSFRRMmfu/view?usp=sharing",
         "frontImage":  "https://drive.google.com/thumbnail?id=16hLg8kH3exOjG2qi1IJLbB563bgK2TA2\u0026sz=w1000",
         "sideImage":  "https://drive.google.com/thumbnail?id=1H1Omf_zQ9CosMQ1s9ugLoF-rSFRRMmfu\u0026sz=w1000"
-    },
-    {
-        "sku":  "18X-ROW-92",
-        "category":  "18X",
-        "excelRow":  "92",
-        "description":  "FBX114 18X8 5X113.1 ET40 CB73.1  FLAT BLACK",
-        "price":  "RM 1,562.00",
-        "status":  "Last Set",
-        "remark":  "Flow Forming",
-        "extraInfo":  "",
-        "extraInfoColor":  "#000000",
-        "rowColor":  "",
-        "frontOriginal":  "https://drive.google.com/file/d/1seTbZd29zgjnIWcecWOdPhnE0kJsefRR/view",
-        "sideOriginal":  "https://drive.google.com/file/d/1gx62rBvUo-4QsO-jn1fSHsi7nyKZcOka/view",
-        "frontImage":  "https://drive.google.com/thumbnail?id=1seTbZd29zgjnIWcecWOdPhnE0kJsefRR\u0026sz=w1000",
-        "sideImage":  "https://drive.google.com/thumbnail?id=1gx62rBvUo-4QsO-jn1fSHsi7nyKZcOka\u0026sz=w1000"
     },
     {
         "sku":  "18X-ROW-102",
